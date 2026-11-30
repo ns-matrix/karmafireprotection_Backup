@@ -27,7 +27,7 @@
 <!-- ===================================================================== -->
 <!-- 1. SPLIT-SCREEN LOGIN VIEW                                            -->
 <!-- ===================================================================== -->
-<div class="hidden min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen" id="login-view">
+<div class="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen" id="login-view">
 <section class="relative lg:col-span-6 min-h-96 lg:min-h-[1024px] flex flex-col justify-between p-gutter-2xl lg:p-section bg-dark-background text-dark-on-surface overflow-hidden" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
 <img alt="Karma Fire Protection Operations" class="absolute inset-0 w-full h-full object-cover opacity-35" src="https://lh3.googleusercontent.com/aida/ALJJyrDLTehCVOdNfB4WNXRiMAHpuv4OSzUQPziN90VjNlx4wQ8k5tugS37gaY9loTVelLFMgo3aklLs9M5uhHsdeRVyDVCJNVuKzhtOCu6k0xOUhzxGvsBASLJ3autQxpd5czWUq-J6qhcqvqgC0qTzsrTz9VEDbn2wJ22cNCQ_id1ENW7ZtlaLy8rM3J5R2Ej06akYfT87-sdpGO_GZcCZrcfgt4Mfbg-_b8w02b7orsK28IG8BGlxGZpdYU4"/>
 <div class="absolute inset-0 bg-light-primary/80"></div>
@@ -47,13 +47,13 @@
 </div>
 </section>
 <section class="lg:col-span-6 flex items-center justify-center p-gutter-2xl bg-light-surface">
-<form class="w-full max-w-md bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-2xl shadow-sm flex flex-col gap-gutter-lg" onsubmit="handleSignIn(event)"><p>Local demonstration only. No real authentication or shared database is configured.</p><button class="bg-light-primary text-white rounded-md p-3" type="submit">Open local preview</button></form>
+<form class="w-full max-w-md bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-2xl shadow-sm flex flex-col gap-gutter-lg" onsubmit="handleSignIn(event)"><h2 class="text-2xl font-bold">Admin sign in</h2><p role="status">Connecting to secure authentication…</p><button class="bg-light-primary text-white rounded-md p-3" type="submit" disabled>Sign in</button><noscript>Enable JavaScript to sign in.</noscript></form>
 </section>
 </div>
 <!-- ===================================================================== -->
 <!-- 2. DESKTOP ADMIN SHELL                                                -->
 <!-- ===================================================================== -->
-<div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen" id="app-shell">
+<div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen" id="app-shell" style="display:none">
 <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col sticky top-0 max-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen|||max-h-[1024px]===max-h-screen">
 <div class="bg-dark-background px-gutter-lg py-gutter-md border-b border-dark-outline-variant shrink-0">
 <img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="../assets/logo.png"/>
@@ -65,7 +65,7 @@
 <div class="flex items-center gap-gutter-sm min-w-0">
 <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">AD</div>
 <div class="min-w-0">
-<p class="font-label text-label-md text-light-on-surface truncate">Vikram Deshmukh</p>
+<p class="font-label text-label-md text-light-on-surface truncate">Administrator</p>
 <p class="font-body text-body-sm text-light-on-surface-variant truncate">Website Admin</p>
 </div>
 </div>
@@ -107,4 +107,4 @@
 <span class="material-symbols-outlined text-label-lg">check_circle</span>
 <span id="toast-msg">Saved</span>
 </div>
-<script src="assets/admin.js"></script></body></html>
+<script src="assets/admin.js?v=20261130-loginfix"></script></body></html>
