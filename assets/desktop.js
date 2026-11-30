@@ -197,3 +197,26 @@ async function kfpExtras(){
 }
 (async()=>{const sdk=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');const db=sdk.createClient(KFP_URL,KFP_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const c=db.channel('backup-public');for(const t of ['social_links','website_settings','team_members','reviews','projects','services'])c.on('postgres_changes',{event:'*',schema:'public',table:'kfp_backup_'+t},()=>{kfpRefresh().catch(console.error);kfpExtras().catch(console.error)});c.subscribe();await kfpExtras()})().catch(console.error);
 setInterval(()=>kfpExtras().catch(console.error),5000);
+
+/* Consent-based first-party analytics. No form values or external cookie access. */
+(()=>{
+ const path='/karmafireprotection_Backup/';
+ const get=n=>document.cookie.split('; ').find(x=>x.startsWith(n+'='))?.split('=')[1]||'';
+ const put=(n,v,age)=>{document.cookie=n+'='+v+'; Path='+path+'; Max-Age='+age+'; SameSite=Lax; Secure'};
+ const device=()=>/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobile|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop';
+ const allowed=()=>get('kfp_consent')==='accepted';
+ const send=(t,data)=>kfpRequest(t,'POST',data).catch(()=>{});
+ let started=false, depth=0, start=Date.now(), session='';
+ function event(name,detail={}){
+  if(!allowed()||!get('kfp_visitor')||!session)return;
+  send('visitor_events',{page:CURRENT,event:name,visitor_id:get('kfp_visitor'),session_id:session,consent_id:get('kfp_consent_id'),device:device(),detail});
+ }
+ function begin(){if(started||!allowed())return; if(!get('kfp_visitor'))put('kfp_visitor',crypto.randomUUID(),15552000);if(!get('kfp_consent_id'))return;try{session=sessionStorage.getItem('kfp_backup_session')||crypto.randomUUID();sessionStorage.setItem('kfp_backup_session',session)}catch{session=crypto.randomUUID()}started=true;start=Date.now();event('page_view');}
+ const old=setCookieConsent;
+ setCookieConsent=function(level){old(level);const accepted=level==='all';const id=crypto.randomUUID();put('kfp_consent',accepted?'accepted':'rejected',15552000);put('kfp_consent_id',id,15552000);send('cookie_consents',{choice:accepted?'accepted':'rejected',consent_id:id,device:device(),consent_version:'2'});if(accepted){begin()}else{put('kfp_visitor','',0);try{sessionStorage.removeItem('kfp_backup_session')}catch{}started=false;session='';}};
+ if(!get('kfp_consent'))document.querySelectorAll('#cookie-banner').forEach(e=>e.classList.remove('hidden'));
+ begin();
+ addEventListener('scroll',()=>{if(!allowed())return;const max=document.documentElement.scrollHeight-innerHeight;if(max<=0)return;const pct=100*scrollY/max;for(const threshold of [25,50,75,90])if(pct>=threshold&&depth<threshold){depth=threshold;event('scroll_depth',{percent:threshold})}},{passive:true});
+ document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||a.closest('#cookie-banner,form'))return;const href=a.getAttribute('href')||'';const category=/wa\.me|whatsapp/i.test(href)?'whatsapp':/instagram/i.test(href)?'instagram':href.startsWith('tel:')?'phone':href.startsWith('mailto:')?'email':a.dataset.nav?'navigation':'button';event('click',{category})});
+ setInterval(()=>{if(document.visibilityState==='visible'&&allowed())event('heartbeat',{elapsed_seconds:Math.round((Date.now()-start)/1000)})},30000);
+})();
