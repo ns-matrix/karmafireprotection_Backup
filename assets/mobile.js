@@ -154,6 +154,31 @@
       setReviewRating(5);
     }
 
-    renderDynamicData();
     if(CURRENT==='home' && !cookieDecided) document.getElementById('cookie-banner').classList.remove('hidden'); else document.getElementById('cookie-banner').classList.add('hidden'); const service=new URLSearchParams(location.search).get('service'); if(service && document.getElementById('lead-service')) document.getElementById('lead-service').value=service; if(location.hash) setTimeout(()=>scrollToAnchor(location.hash.slice(1)),100); document.querySelectorAll('.nav-link').forEach(b=>{if(b.dataset.nav===CURRENT){b.classList.remove('text-dark-secondary');b.classList.add('text-dark-error');}});
   
+const KFP_URL='https://dpqqjjjaojqsvdmpffks.supabase.co';
+const KFP_KEY='sb_publishable_MLibB3KTkMg22fAUntST6A_WVUv5bW_';
+async function kfpRequest(table,method='GET',body,query=''){
+ const r=await fetch(KFP_URL+'/rest/v1/kfp_backup_'+table+query,{method,headers:{apikey:KFP_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},...(body?{body:JSON.stringify(body)}:{})});
+ if(!r.ok)throw Error('Database request failed ('+r.status+')');return method==='GET'?r.json():null;
+}
+const kfpEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kfpImage=s=>/^https:\/\//i.test(s||'')?kfpEscape(s):'assets/logo.png';
+async function kfpRefresh(){
+ const [social,settings,team,reviews,projects]=await Promise.all(['social_links','website_settings','team_members','reviews','projects'].map(t=>kfpRequest(t)));
+ const cfg=settings.find(x=>x.id==='main')?.data||{};
+ for(const a of document.querySelectorAll('a[href]')){
+ const href=a.getAttribute('href');const channel=/wa\.me|whatsapp\.com/i.test(href)?'whatsapp':/instagram\.com/i.test(href)?'instagram':/facebook\.com/i.test(href)?'facebook':/linkedin\.com/i.test(href)?'linkedin':null;
+ if(channel){const row=social.find(x=>x.id===channel);a.style.display=row&&cfg.dockVisible!==false&&/^https:\/\//i.test(row.url)?'':'none';if(row&&/^https:\/\//i.test(row.url))a.href=row.url;}
+ }
+ PUBLIC_TEAM.splice(0,Infinity,...team.map(x=>({...Object.fromEntries(Object.entries(x.data).map(([k,v])=>[k,kfpEscape(v)])),img:kfpImage(x.data.img)})));
+ PUBLIC_PROJECTS.splice(0,Infinity,...projects.map(x=>({...Object.fromEntries(Object.entries(x.data).map(([k,v])=>[k,kfpEscape(v)])),img:kfpImage(x.data.img)})));
+ PUBLIC_REVIEWS.splice(0,Infinity,...reviews.map(x=>({reviewer:kfpEscape(x.reviewer),company:kfpEscape(x.company),rating:x.rating,approved:true,text:kfpEscape(x.body+(x.reply?' — Company reply: '+x.reply:''))})));
+ renderDynamicData();
+}
+function kfpValue(id){return document.getElementById(id)?.value.trim()||''}
+async function kfpSubmit(e,table,payload,success){e.preventDefault();const f=e.target;if(f.dataset.sending)return;f.dataset.sending='1';const b=f.querySelector('[type=submit]');if(b)b.disabled=true;try{await kfpRequest(table,'POST',payload);const s=document.getElementById(success);s.textContent='Submitted successfully.';s.classList.remove('hidden');f.reset();}catch(err){alert(err.message+' — please retry.')}finally{delete f.dataset.sending;if(b)b.disabled=false;}}
+handleReviewSubmit=function(e){e.preventDefault();if(kfpValue('rev-name').length<2||kfpValue('rev-text').length<5)return alert('Enter your name and feedback.');return kfpSubmit(e,'reviews',{reviewer:kfpValue('rev-name'),company:kfpValue('rev-company'),rating:selectedReviewRating,body:kfpValue('rev-text')},'rev-success')};
+handleLeadSubmit=function(e){e.preventDefault();if(kfpValue('website'))return;if(!document.getElementById('lead-consent').checked||!kfpValue('lead-name')||!kfpValue('lead-email')||kfpValue('lead-phone').replace(/\D/g,'').length<10)return alert('Complete contact details and consent.');return kfpSubmit(e,'enquiries',{name:kfpValue('lead-name'),email:kfpValue('lead-email'),phone:kfpValue('lead-phone'),message:['company','building','service','location','pref','message'].map(k=>k+': '+kfpValue('lead-'+k)).join('\n')},'form-success')};
+PUBLIC_TEAM.length=PUBLIC_PROJECTS.length=PUBLIC_REVIEWS.length=0;renderDynamicData();
+kfpRefresh().catch(console.error);setInterval(()=>kfpRefresh().catch(console.error),5000);
