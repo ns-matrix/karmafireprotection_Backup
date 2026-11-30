@@ -31,3 +31,9 @@ aside[aria-label="Social Media Shortcuts"] > a {
  aside[aria-label="Social Media Shortcuts"]{right:10px !important;bottom:calc(16px + env(safe-area-inset-bottom, 0px)) !important;gap:8px !important;}
  aside[aria-label="Social Media Shortcuts"] > a{width:40px !important;height:40px !important;}
 }
+
+/* Keep brand and contact icons from shrinking in flex rows. */
+header.sticky a:has(img[alt="Karma Fire Protection LLP"]){flex-shrink:0;min-width:0;display:flex;align-items:center;}
+header.sticky img[alt="Karma Fire Protection LLP"]{display:block;flex-shrink:0;width:auto;max-width:140px;object-fit:contain;}
+.material-symbols-outlined{flex-shrink:0;min-width:1em;}
+@media(max-width:767px){header.sticky img[alt="Karma Fire Protection LLP"]{height:36px;max-width:125px;} }
