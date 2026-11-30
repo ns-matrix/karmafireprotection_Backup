@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Karma Fire Protection — Website Admin Portal (Desktop)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config" src="assets/theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<link href="assets/admin.css" rel="stylesheet"/></head>
+<body class="bg-light-background text-light-on-surface font-body antialiased" data-tab="overview">
+<!-- ===================================================================== -->
+<!-- 1. SPLIT-SCREEN LOGIN VIEW                                            -->
+<!-- ===================================================================== -->
+<div class="hidden min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen" id="login-view">
+<section class="relative lg:col-span-6 min-h-96 lg:min-h-[1024px] flex flex-col justify-between p-gutter-2xl lg:p-section bg-dark-background text-dark-on-surface overflow-hidden" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+<img alt="Karma Fire Protection Operations" class="absolute inset-0 w-full h-full object-cover opacity-35" src="https://lh3.googleusercontent.com/aida/ALJJyrDLTehCVOdNfB4WNXRiMAHpuv4OSzUQPziN90VjNlx4wQ8k5tugS37gaY9loTVelLFMgo3aklLs9M5uhHsdeRVyDVCJNVuKzhtOCu6k0xOUhzxGvsBASLJ3autQxpd5czWUq-J6qhcqvqgC0qTzsrTz9VEDbn2wJ22cNCQ_id1ENW7ZtlaLy8rM3J5R2Ej06akYfT87-sdpGO_GZcCZrcfgt4Mfbg-_b8w02b7orsK28IG8BGlxGZpdYU4"/>
+<div class="absolute inset-0 bg-light-primary/80"></div>
+<div class="relative z-10 flex items-center justify-between">
+<div class="bg-dark-background/90 px-gutter-lg py-gutter-sm rounded-DEFAULT border border-dark-outline-variant">
+<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="../assets/logo.png"/>
+</div>
+<span class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface font-label text-label-sm border border-dark-outline-variant">Website CMS &amp; Audit</span>
+</div>
+<div class="relative z-10 flex flex-col gap-gutter-lg my-auto py-section max-w-lg">
+<h1 class="font-headline text-display-md text-light-on-primary text-balance">Public Website Control Center</h1>
+<p class="font-body text-body-lg text-dark-secondary text-pretty">Monitor submitted enquiries, moderate and reply to client reviews, audit cookie consent &amp; visitor events, and manage services, team profiles, and social links.</p>
+</div>
+<div class="relative z-10 flex items-center justify-between text-dark-on-surface-variant font-body text-body-sm">
+<span>Karma Fire Protection LLP</span>
+<span class="font-mono text-mono-sm">Desktop &amp; Mobile Synced</span>
+</div>
+</section>
+<section class="lg:col-span-6 flex items-center justify-center p-gutter-2xl bg-light-surface">
+<form class="w-full max-w-md bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-2xl shadow-sm flex flex-col gap-gutter-lg" onsubmit="handleSignIn(event)"><p>Local demonstration only. No real authentication or shared database is configured.</p><button class="bg-light-primary text-white rounded-md p-3" type="submit">Open local preview</button></form>
+</section>
+</div>
+<!-- ===================================================================== -->
+<!-- 2. DESKTOP ADMIN SHELL                                                -->
+<!-- ===================================================================== -->
+<div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen" id="app-shell">
+<aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col sticky top-0 max-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen|||max-h-[1024px]===max-h-screen">
+<div class="bg-dark-background px-gutter-lg py-gutter-md border-b border-dark-outline-variant shrink-0">
+<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="../assets/logo.png"/>
+</div>
+<nav aria-label="Admin Navigation" class="flex-1 overflow-y-auto px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs" id="sidebar-nav">
+<!-- Rendered by JS -->
+</nav>
+<div class="p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm shrink-0">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">AD</div>
+<div class="min-w-0">
+<p class="font-label text-label-md text-light-on-surface truncate">Vikram Deshmukh</p>
+<p class="font-body text-body-sm text-light-on-surface-variant truncate">Website Admin</p>
+</div>
+</div>
+<button class="p-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container" onclick="toggleAuth(false)" title="Sign Out" type="button">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</aside>
+<div class="flex-1 min-w-0 flex flex-col min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-2xl py-gutter-md flex items-center justify-between gap-gutter-md"><button aria-label="Toggle navigation" class="mobile-menu-button" onclick="document.body.classList.toggle('nav-open')">☰</button>
+<div class="flex items-center gap-gutter-sm">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="font-label text-label-md text-light-on-surface">Public Website Live · Supabase Synced</span>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container" onclick="renderView()" type="button">
+<span class="material-symbols-outlined text-label-lg">refresh</span>
+<span>Refresh</span>
+</button>
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT border border-light-outline-variant font-label text-label-sm text-light-error hover:bg-light-error-container" onclick="toggleAuth(false)" type="button">
+<span class="material-symbols-outlined text-label-lg">logout</span>
+<span>Sign Out</span>
+</button>
+</div>
+</header>
+<main class="flex-1 p-gutter-2xl pb-24 flex flex-col gap-gutter-xl"><div class="preview-banner">LOCAL PREVIEW · Data stays in this browser. <button onclick="exportContent()">Export public content JSON</button> <a href="../index.html">View website</a></div>
+<div>
+<h1 class="font-headline text-headline-lg text-light-on-surface" id="page-title">Website Overview</h1>
+<p class="font-body text-body-md text-light-on-surface-variant" id="page-subtitle">Monitor public enquiries, reviews, visitor cookies, and CMS content.</p>
+</div>
+<div class="flex flex-col gap-gutter-xl" id="view-container"></div>
+</main>
+</div>
+<nav class="mobile-bottom"><a href="overview.html">Home</a><a href="enquiries.html">Request</a><a href="reviews.html">Reviews</a><a href="audit.html">Analytics</a><button onclick="document.body.classList.toggle('nav-open')">More</button></nav></div>
+<!-- CMS Editor & Website Preview Modal -->
+<div class="hidden fixed inset-0 z-50 bg-light-scrim/60 flex items-center justify-center p-gutter-xl" id="cms-modal"></div>
+<!-- Toast -->
+<div class="hidden fixed bottom-6 right-6 z-50 px-gutter-lg py-gutter-md rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md shadow-lg items-center gap-gutter-sm" id="toast">
+<span class="material-symbols-outlined text-label-lg">check_circle</span>
+<span id="toast-msg">Saved</span>
+</div>
+<script src="assets/admin.js"></script></body></html>

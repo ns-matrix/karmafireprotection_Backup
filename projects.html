@@ -1,0 +1,535 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projects | Karma Fire Protection LLP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/tailwind.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<link href="assets/styles.css" rel="stylesheet"/>
+</head><body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased selection:bg-light-error-container selection:text-light-on-error-container"><template id="layout-0">
+<!-- ===================================================================== -->
+<!-- STICKY PUBLIC HEADER                                                  -->
+<!-- ===================================================================== -->
+<header class="sticky top-0 z-40 bg-dark-background text-dark-on-surface border-b border-dark-outline-variant">
+<div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl h-16 flex items-center justify-between gap-gutter-lg">
+<!-- Brand Logo -->
+<a class="flex items-center gap-gutter-sm shrink-0" href="index.html" onclick="navigateTo('home'); return false;">
+<img alt="Karma Fire Protection LLP" class="h-9 w-auto object-contain" src="assets/logo.png"/>
+</a>
+<!-- Desktop Navigation -->
+<nav aria-label="Main navigation" class="hidden lg:flex items-center gap-gutter-xl">
+<button class="nav-link font-label text-label-md text-dark-on-surface hover:text-dark-error transition-colors" data-nav="home" onclick="navigateTo('home')" type="button">Home</button>
+<button class="nav-link font-label text-label-md text-dark-secondary hover:text-dark-error transition-colors" data-nav="about" onclick="navigateTo('about')" type="button">About</button>
+<!-- Services Dropdown -->
+<div class="relative group">
+<button class="nav-link inline-flex items-center gap-gutter-xs font-label text-label-md text-dark-secondary hover:text-dark-error transition-colors py-gutter-sm" data-nav="services" onclick="navigateTo('services')" type="button">
+<span>Services</span>
+<span class="material-symbols-outlined text-label-lg">expand_more</span>
+</button>
+<div class="hidden group-hover:block absolute left-0 top-full w-64 bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md shadow-lg py-gutter-sm z-50">
+<button class="w-full text-left px-gutter-lg py-gutter-sm font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container hover:text-dark-error" onclick="navigateTo('services', 'hydrant')" type="button">Fire Hydrant System</button>
+<button class="w-full text-left px-gutter-lg py-gutter-sm font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container hover:text-dark-error" onclick="navigateTo('services', 'alarm')" type="button">Fire Alarm System</button>
+<button class="w-full text-left px-gutter-lg py-gutter-sm font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container hover:text-dark-error" onclick="navigateTo('services', 'sprinkler')" type="button">Fire Sprinkler System</button>
+<button class="w-full text-left px-gutter-lg py-gutter-sm font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container hover:text-dark-error" onclick="navigateTo('services', 'suppression')" type="button">Fire Suppression System</button>
+<button class="w-full text-left px-gutter-lg py-gutter-sm font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container hover:text-dark-error" onclick="navigateTo('services', 'maintenance')" type="button">Maintenance &amp; Inspection</button>
+</div>
+</div>
+<button class="nav-link font-label text-label-md text-dark-secondary hover:text-dark-error transition-colors" data-nav="projects" onclick="navigateTo('projects')" type="button">Projects</button>
+<button class="nav-link font-label text-label-md text-dark-secondary hover:text-dark-error transition-colors" data-nav="contact" onclick="navigateTo('contact')" type="button">Contact</button>
+</nav>
+<!-- Header Actions -->
+<div class="hidden md:flex items-center gap-gutter-md shrink-0">
+<a class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-dark-secondary hover:text-dark-on-surface" href="tel:+919594967751">
+<span class="material-symbols-outlined text-label-lg text-dark-error">call</span>
+<span>+91 95949 67751</span>
+</a>
+<button class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md hover:opacity-95 transition-opacity" onclick="navigateTo('contact')" type="button">
+<span>Request a Quote</span>
+</button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Open menu" class="lg:hidden p-gutter-xs rounded-DEFAULT text-dark-on-surface hover:bg-dark-surface-container" onclick="toggleMobileMenu(true)" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden fixed inset-0 z-50 bg-dark-background text-dark-on-surface flex flex-col p-gutter-2xl overflow-y-auto" id="mobile-menu">
+<div class="flex items-center justify-between pb-gutter-lg border-b border-dark-outline-variant">
+<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+<button aria-label="Close menu" class="p-gutter-xs rounded-DEFAULT text-dark-on-surface hover:bg-dark-surface-container" onclick="toggleMobileMenu(false)" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-gutter-md py-gutter-xl flex-1">
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('home'); toggleMobileMenu(false);" type="button">Home</button>
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('about'); toggleMobileMenu(false);" type="button">About</button>
+<div class="flex flex-col gap-gutter-xs">
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('services'); toggleMobileMenu(false);" type="button">Services</button>
+<div class="pl-gutter-lg flex flex-col gap-gutter-xs border-l border-dark-outline-variant">
+<button class="text-left font-body text-body-md text-dark-secondary py-gutter-xs" onclick="navigateTo('services', 'hydrant'); toggleMobileMenu(false);" type="button">Fire Hydrant System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-gutter-xs" onclick="navigateTo('services', 'alarm'); toggleMobileMenu(false);" type="button">Fire Alarm System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-gutter-xs" onclick="navigateTo('services', 'sprinkler'); toggleMobileMenu(false);" type="button">Fire Sprinkler System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-gutter-xs" onclick="navigateTo('services', 'suppression'); toggleMobileMenu(false);" type="button">Fire Suppression System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-gutter-xs" onclick="navigateTo('services', 'maintenance'); toggleMobileMenu(false);" type="button">Maintenance &amp; Inspection</button>
+</div>
+</div>
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('projects'); toggleMobileMenu(false);" type="button">Projects</button>
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('contact'); toggleMobileMenu(false);" type="button">Contact</button>
+</nav>
+<div class="border-t border-dark-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
+<a class="font-mono text-mono-sm text-dark-secondary" href="tel:+919594967751">+91 95949 67751</a>
+<a class="font-body text-body-md text-dark-secondary" href="mailto:karmafireprotectionllp@gmail.com">karmafireprotectionllp@gmail.com</a>
+<button class="w-full py-gutter-md rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-lg" onclick="navigateTo('contact'); toggleMobileMenu(false);" type="button">Request a Quote</button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- PAGE CONTAINER                                                        -->
+<!-- ===================================================================== -->
+<main class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen" id="page-root">
+<!-- =================================================================== -->
+<!-- PAGE 1: HOME                                                        -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 2: ABOUT US                                                    -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 3: SERVICES                                                    -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 4: PROJECTS                                                    -->
+<!-- =================================================================== -->
+<div class="page-section" id="page-projects">
+<section class="bg-dark-background text-dark-on-surface py-16">
+<div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl">
+<span class="font-label text-label-md text-dark-error uppercase tracking-wider">Portfolio</span>
+<h1 class="font-headline text-display-md text-light-on-primary mt-2">Projects, Clients &amp; Certifications</h1>
+<p class="font-body text-body-lg text-dark-secondary max-w-2xl mt-3">Approved public project references across commercial, healthcare, logistics, and institutional facilities.</p>
+</div>
+</section>
+<section class="py-16 max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col gap-gutter-2xl">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl" id="all-projects-grid"></div>
+<div class="flex flex-col gap-gutter-lg">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+<div>
+<span class="font-label text-label-md text-light-error uppercase tracking-wider">Client Feedback</span>
+<h2 class="font-headline text-headline-lg text-light-on-surface">Reviews and Testimonials</h2>
+</div>
+<button class="self-start sm:self-auto inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-primary hover:bg-light-surface-container" onclick="openReviewModal()" type="button">
+<span class="material-symbols-outlined text-label-lg">rate_review</span>
+<span>Leave a Review</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch" id="projects-reviews-grid"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+<article class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+<h2 class="font-title text-title-lg text-light-on-surface">Who We Work With</h2>
+<div class="flex flex-wrap gap-gutter-sm">
+<span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Warehouses &amp; Logistics</span>
+<span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Hospitals &amp; Healthcare</span>
+<span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Commercial IT Parks</span>
+<span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Educational Institutions</span>
+<span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Manufacturing Plants</span>
+</div>
+</article>
+<article class="p-gutter-xl rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-md">
+<h2 class="font-title text-title-lg text-light-on-surface">Have a Project in Mind?</h2>
+<p class="font-body text-body-md text-light-on-surface-variant">Share your building drawings or site location to request a fire safety survey and quotation.</p>
+<div class="flex gap-gutter-sm">
+<button class="px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md" onclick="navigateTo('contact')" type="button">Request a Quote</button>
+<button class="px-gutter-lg py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md" onclick="navigateTo('contact')" type="button">Contact Us</button>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- =================================================================== -->
+<!-- PAGE 5: CONTACT & REQUEST A QUOTE (Preserves #lead-form contract)   -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 6: PRIVACY POLICY                                              -->
+<!-- =================================================================== -->
+
+</main>
+<!-- ===================================================================== -->
+<!-- CONSISTENT PUBLIC FOOTER                                              -->
+<!-- ===================================================================== -->
+<footer class="bg-dark-background text-dark-on-surface border-t border-dark-outline-variant">
+<div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-2xl">
+<div class="flex flex-col gap-gutter-md">
+<img alt="Karma Fire Protection LLP" class="h-9 w-auto object-contain self-start" src="assets/logo.png"/>
+<p class="font-body text-body-sm text-dark-on-surface-variant">Fire hydrant, alarm, sprinkler, and suppression engineering, installation, testing, and AMC services.</p>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-dark-on-surface uppercase tracking-wider">Quick Links</h3>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('home')" type="button">Home</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('about')" type="button">About Us</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('projects')" type="button">Projects</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('contact')" type="button">Contact &amp; Quote</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('privacy-policy')" type="button">Privacy Policy</button>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-dark-on-surface uppercase tracking-wider">Services</h3>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('services', 'hydrant')" type="button">Fire Hydrant System</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('services', 'alarm')" type="button">Fire Alarm System</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('services', 'sprinkler')" type="button">Fire Sprinkler System</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" onclick="navigateTo('services', 'suppression')" type="button">Fire Suppression System</button>
+</div>
+<div class="flex flex-col gap-gutter-sm">
+<h3 class="font-label text-label-md text-dark-on-surface uppercase tracking-wider">Contact</h3>
+<a class="font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface" href="tel:+919594967751">+91 95949 67751</a>
+<a class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-on-surface" href="mailto:karmafireprotectionllp@gmail.com">karmafireprotectionllp@gmail.com</a>
+<p class="font-body text-body-sm text-dark-on-surface-variant">Police Station, 04, near Surya Nagar, Suryanagar No. 2, Surya Nagar, HMPL Surya Nagar, Vikhroli West, Mumbai, Maharashtra 400083</p>
+</div>
+</div>
+<div class="border-t border-dark-outline-variant py-gutter-md px-gutter-lg lg:px-gutter-2xl max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-gutter-sm font-body text-body-sm text-dark-on-surface-variant">
+<span>© 2026 Karma Fire Protection LLP. All rights reserved.</span>
+<button class="hover:text-dark-on-surface underline" onclick="openCookiePopup()" type="button">Cookie Settings</button>
+</div>
+</footer>
+<!-- ===================================================================== -->
+<!-- COOKIE CONSENT POPUP MODAL (Home Page Only, Section 8)                -->
+<!-- ===================================================================== -->
+<div aria-labelledby="cookie-modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-scrim/60" id="cookie-banner" role="dialog">
+<div class="w-full max-w-md bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-md p-gutter-2xl shadow-lg flex flex-col gap-gutter-lg">
+<div class="flex items-start justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<span class="material-symbols-outlined text-dark-error">cookie</span>
+<h3 class="font-title text-title-md text-dark-on-surface" id="cookie-modal-title">Cookie &amp; Analytics Consent</h3>
+</div>
+<button aria-label="Dismiss cookie popup" class="text-dark-on-surface-variant hover:text-dark-on-surface" onclick="setCookieConsent('essential')" type="button">
+<span class="material-symbols-outlined text-label-lg">close</span>
+</button>
+</div>
+<p class="font-body text-body-sm text-dark-on-surface-variant">We use essential storage for form protection and optional first-party analytics to improve service pages. You can update your preference anytime in Cookie Settings.</p>
+<div class="flex items-center justify-end gap-gutter-sm">
+<button class="px-gutter-lg py-gutter-sm rounded-DEFAULT border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container" onclick="setCookieConsent('essential')" type="button">Decline</button>
+<button class="px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md hover:opacity-95" onclick="setCookieConsent('all')" type="button">Accept</button>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- LEAVE A REVIEW POPUP MODAL (Opened from Home & Projects)              -->
+<!-- ===================================================================== -->
+<div aria-labelledby="review-modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-scrim/60" id="review-modal" role="dialog">
+<form class="w-full max-w-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-md p-gutter-2xl shadow-lg flex flex-col gap-gutter-lg" id="review-form" novalidate="" onsubmit="handleReviewSubmit(event)">
+<div class="flex items-start justify-between gap-gutter-sm">
+<div>
+<span class="font-label text-label-sm text-light-error uppercase tracking-wider">Client Feedback</span>
+<h3 class="font-headline text-headline-md text-light-on-surface mt-1" id="review-modal-title">Share Your Review</h3>
+</div>
+<button aria-label="Close review modal" class="p-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container" onclick="closeReviewModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="font-body text-body-sm text-light-on-surface-variant">Submitted reviews are moderated by our admin team before appearing in public testimonials.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-md" for="rev-name">Your Name <span class="text-light-error">*</span></label>
+<input class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md" id="rev-name" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-md" for="rev-company">Company / Building</label>
+<input class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md" id="rev-company" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md">Rating</span>
+<div class="flex items-center gap-gutter-xs" id="rev-stars">
+<button aria-label="1 star" class="rev-star text-warning" onclick="setReviewRating(1)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="2 stars" class="rev-star text-warning" onclick="setReviewRating(2)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="3 stars" class="rev-star text-warning" onclick="setReviewRating(3)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="4 stars" class="rev-star text-warning" onclick="setReviewRating(4)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="5 stars" class="rev-star text-warning" onclick="setReviewRating(5)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-md" for="rev-text">Your Feedback <span class="text-light-error">*</span></label>
+<textarea class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md" id="rev-text" placeholder="Share your experience with our engineering, installation, or AMC team..." required="" rows="3"></textarea>
+</div>
+<div class="hidden rounded-DEFAULT bg-success-container text-on-success-container p-gutter-md font-body text-body-sm" id="rev-success">
+        Backup preview only: review was not submitted.
+      </div>
+<div class="flex items-center justify-end gap-gutter-sm">
+<button class="px-gutter-lg py-gutter-sm rounded-DEFAULT border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container" onclick="closeReviewModal()" type="button">Cancel</button>
+<button class="px-gutter-xl py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-95" type="submit">Submit Review</button>
+</div>
+</form>
+</div>
+<!-- ===================================================================== -->
+<!-- FIXED RIGHT-SIDE FLOATING SOCIAL MEDIA SHORTCUTS (All Pages)          -->
+<!-- ===================================================================== -->
+<aside aria-label="Social Media Shortcuts" class="fixed right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-gutter-sm bg-dark-surface-container-lowest/95 p-gutter-xs rounded-full border border-dark-outline-variant shadow-lg">
+<a aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-success text-on-success flex items-center justify-center hover:opacity-90 transition-opacity" href="https://wa.me/919594967751" rel="noopener noreferrer" target="_blank" title="WhatsApp">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"></path></svg>
+</a>
+<a aria-label="Facebook" class="w-10 h-10 rounded-full bg-info text-on-info flex items-center justify-center hover:opacity-90 transition-opacity" href="https://facebook.com" rel="noopener noreferrer" target="_blank" title="Facebook">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.25l.75-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+</a>
+<a aria-label="Instagram" class="w-10 h-10 rounded-full bg-light-error text-light-on-error flex items-center justify-center hover:opacity-90 transition-opacity" href="https://instagram.com" rel="noopener noreferrer" target="_blank" title="Instagram">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
+</a>
+<a aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:opacity-90 transition-opacity" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+<svg aria-hidden="true" class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"></path></svg>
+</a>
+<a aria-label="Call Now" class="w-10 h-10 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:bg-dark-surface-container-high transition-colors" href="tel:+919594967751" title="Call Now">
+<span class="material-symbols-outlined text-title-md">call</span>
+</a>
+</aside>
+<!-- ===================================================================== -->
+<!-- CLIENT ROUTER, DYNAMIC LOADERS & FORM VALIDATION                      -->
+<!-- ===================================================================== -->
+
+</template><template id="layout-1">
+<!-- ===================================================================== -->
+<!-- STICKY MOBILE PUBLIC HEADER                                           -->
+<!-- ===================================================================== -->
+<header class="sticky top-0 z-40 bg-dark-background text-dark-on-surface border-b border-dark-outline-variant">
+<div class="px-gutter-lg h-14 flex items-center justify-between gap-gutter-sm">
+<a class="flex items-center shrink-0" href="index.html" onclick="navigateTo('home'); return false;">
+<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+</a>
+<div class="flex items-center gap-gutter-xs">
+<a aria-label="Call Karma Fire Protection" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface" href="tel:+919594967751">
+<span class="material-symbols-outlined text-label-lg text-dark-error">call</span>
+<span>Call</span>
+</a>
+<button aria-label="Open menu" class="p-gutter-xs rounded-DEFAULT text-dark-on-surface hover:bg-dark-surface-container" onclick="toggleMobileMenu(true)" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden fixed inset-0 z-50 bg-dark-background text-dark-on-surface flex flex-col p-gutter-xl overflow-y-auto" id="mobile-menu">
+<div class="flex items-center justify-between pb-gutter-md border-b border-dark-outline-variant">
+<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+<button aria-label="Close menu" class="p-gutter-xs rounded-DEFAULT text-dark-on-surface hover:bg-dark-surface-container" onclick="toggleMobileMenu(false)" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-gutter-md py-gutter-lg flex-1">
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('home'); toggleMobileMenu(false);" type="button">Home</button>
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('about'); toggleMobileMenu(false);" type="button">About</button>
+<div class="flex flex-col gap-gutter-xs">
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('services'); toggleMobileMenu(false);" type="button">Services</button>
+<div class="pl-gutter-md flex flex-col gap-gutter-xs border-l border-dark-outline-variant">
+<button class="text-left font-body text-body-md text-dark-secondary py-1" onclick="navigateTo('services', 'hydrant'); toggleMobileMenu(false);" type="button">Fire Hydrant System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-1" onclick="navigateTo('services', 'alarm'); toggleMobileMenu(false);" type="button">Fire Alarm System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-1" onclick="navigateTo('services', 'sprinkler'); toggleMobileMenu(false);" type="button">Fire Sprinkler System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-1" onclick="navigateTo('services', 'suppression'); toggleMobileMenu(false);" type="button">Fire Suppression System</button>
+<button class="text-left font-body text-body-md text-dark-secondary py-1" onclick="navigateTo('services', 'maintenance'); toggleMobileMenu(false);" type="button">Maintenance &amp; Inspection</button>
+</div>
+</div>
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('projects'); toggleMobileMenu(false);" type="button">Projects</button>
+<button class="text-left font-headline text-headline-md py-gutter-xs" onclick="navigateTo('contact'); toggleMobileMenu(false);" type="button">Contact</button>
+</nav>
+<div class="border-t border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+<a class="font-mono text-mono-sm text-dark-secondary" href="tel:+919594967751">+91 95949 67751</a>
+<a class="font-body text-body-sm text-dark-secondary" href="mailto:karmafireprotectionllp@gmail.com">karmafireprotectionllp@gmail.com</a>
+<button class="w-full py-gutter-md rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-lg" onclick="navigateTo('contact'); toggleMobileMenu(false);" type="button">Request a Quote</button>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- PAGE CONTAINER                                                        -->
+<!-- ===================================================================== -->
+<main class="min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen" id="page-root">
+<!-- =================================================================== -->
+<!-- PAGE 1: HOME                                                        -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 2: ABOUT US                                                    -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 3: SERVICES                                                    -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 4: PROJECTS                                                    -->
+<!-- =================================================================== -->
+<div class="page-section" id="page-projects">
+<section class="bg-dark-background text-dark-on-surface px-gutter-lg py-10">
+<span class="font-label text-label-sm text-dark-error uppercase tracking-wider">Portfolio</span>
+<h1 class="font-headline text-headline-lg text-light-on-primary mt-1">Projects, Clients &amp; Certifications</h1>
+<p class="font-body text-body-md text-dark-secondary mt-2">Approved public project references across commercial, healthcare, logistics, and institutional facilities.</p>
+</section>
+<section class="py-10 px-gutter-lg flex flex-col gap-10">
+<div class="flex flex-col gap-gutter-md" id="all-projects-grid"></div>
+<div class="flex flex-col gap-gutter-md">
+<div class="flex items-end justify-between gap-gutter-sm">
+<div>
+<span class="font-label text-label-sm text-light-error uppercase tracking-wider">Client Feedback</span>
+<h2 class="font-headline text-headline-md text-light-on-surface">Reviews &amp; Testimonials</h2>
+</div>
+<button class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm text-light-primary shrink-0" onclick="openReviewModal()" type="button">
+<span class="material-symbols-outlined text-label-md">rate_review</span>
+<span>Review</span>
+</button>
+</div>
+<div class="flex flex-row gap-gutter-md overflow-x-auto snap-x snap-mandatory pb-2" id="projects-reviews-grid"></div>
+</div>
+<article class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+<h2 class="font-title text-title-md text-light-on-surface">Who We Work With</h2>
+<div class="flex flex-wrap gap-gutter-xs">
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Warehouses &amp; Logistics</span>
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Hospitals &amp; Healthcare</span>
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Commercial IT Parks</span>
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Educational Institutions</span>
+<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm">Manufacturing Plants</span>
+</div>
+</article>
+<article class="p-gutter-lg rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-sm">
+<h2 class="font-title text-title-md text-light-on-surface">Have a Project in Mind?</h2>
+<p class="font-body text-body-sm text-light-on-surface-variant">Share your building drawings or site location to request a fire safety survey and quotation.</p>
+<div class="grid grid-cols-2 gap-gutter-sm mt-1">
+<button class="py-gutter-sm rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md" onclick="navigateTo('contact')" type="button">Request a Quote</button>
+<button class="py-gutter-sm rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md" onclick="navigateTo('contact')" type="button">Contact Us</button>
+</div>
+</article>
+</section>
+</div>
+<!-- =================================================================== -->
+<!-- PAGE 5: CONTACT & REQUEST A QUOTE                                   -->
+<!-- =================================================================== -->
+
+<!-- =================================================================== -->
+<!-- PAGE 6: PRIVACY POLICY                                              -->
+<!-- =================================================================== -->
+
+</main>
+<!-- ===================================================================== -->
+<!-- MOBILE FOOTER                                                         -->
+<!-- ===================================================================== -->
+<footer class="bg-dark-background text-dark-on-surface border-t border-dark-outline-variant">
+<div class="px-gutter-lg py-10 flex flex-col gap-gutter-xl">
+<div class="flex flex-col gap-gutter-sm">
+<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain self-start" src="assets/logo.png"/>
+<p class="font-body text-body-sm text-dark-on-surface-variant">Fire hydrant, alarm, sprinkler, and suppression engineering, installation, testing, and AMC services.</p>
+</div>
+<div class="grid grid-cols-2 gap-gutter-lg">
+<div class="flex flex-col gap-gutter-xs">
+<h3 class="font-label text-label-sm text-dark-on-surface uppercase tracking-wider">Quick Links</h3>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('home')" type="button">Home</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('about')" type="button">About Us</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('projects')" type="button">Projects</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('contact')" type="button">Contact &amp; Quote</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('privacy-policy')" type="button">Privacy Policy</button>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<h3 class="font-label text-label-sm text-dark-on-surface uppercase tracking-wider">Services</h3>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('services', 'hydrant')" type="button">Fire Hydrant</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('services', 'alarm')" type="button">Fire Alarm</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('services', 'sprinkler')" type="button">Fire Sprinkler</button>
+<button class="text-left font-body text-body-sm text-dark-on-surface-variant" onclick="navigateTo('services', 'suppression')" type="button">Fire Suppression</button>
+</div>
+</div>
+<div class="flex flex-col gap-1 pt-gutter-md border-t border-dark-outline-variant">
+<a class="font-mono text-mono-sm text-dark-on-surface-variant" href="tel:+919594967751">+91 95949 67751</a>
+<a class="font-body text-body-sm text-dark-on-surface-variant" href="mailto:karmafireprotectionllp@gmail.com">karmafireprotectionllp@gmail.com</a>
+<p class="font-body text-body-sm text-dark-on-surface-variant">Police Station, 04, near Surya Nagar, Suryanagar No. 2, Surya Nagar, HMPL Surya Nagar, Vikhroli West, Mumbai, Maharashtra 400083</p>
+</div>
+<div class="flex items-center justify-between gap-gutter-sm font-body text-body-sm text-dark-on-surface-variant pt-gutter-sm border-t border-dark-outline-variant">
+<span>© 2026 Karma Fire Protection LLP</span>
+<button class="underline" onclick="openCookiePopup()" type="button">Cookie Settings</button>
+</div>
+</div>
+</footer>
+<!-- ===================================================================== -->
+<!-- FIXED RIGHT-SIDE FLOATING SOCIAL & CALL SHORTCUTS (Hidden on Contact) -->
+<!-- ===================================================================== -->
+<aside aria-label="Social Media Shortcuts" class="fixed right-3 top-24 z-40 flex flex-col gap-gutter-xs bg-dark-surface-container-lowest/95 p-gutter-xs rounded-full border border-dark-outline-variant shadow-lg" id="mobile-social-dock">
+<a aria-label="WhatsApp" class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center hover:opacity-90" href="https://wa.me/919594967751" rel="noopener noreferrer" target="_blank" title="WhatsApp">
+<svg aria-hidden="true" class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"></path></svg>
+</a>
+<a aria-label="Facebook" class="w-9 h-9 rounded-full bg-info text-on-info flex items-center justify-center hover:opacity-90" href="https://facebook.com" rel="noopener noreferrer" target="_blank" title="Facebook">
+<svg aria-hidden="true" class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.25l.75-3H13v-1.5c0-.28.22-.5.5-.5z"></path></svg>
+</a>
+<a aria-label="Instagram" class="w-9 h-9 rounded-full bg-light-error text-light-on-error flex items-center justify-center hover:opacity-90" href="https://instagram.com" rel="noopener noreferrer" target="_blank" title="Instagram">
+<svg aria-hidden="true" class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
+</a>
+<a aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:opacity-90" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn">
+<svg aria-hidden="true" class="w-4 h-4 fill-current" viewbox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"></path></svg>
+</a>
+<a aria-label="Call Now" class="w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant flex items-center justify-center hover:bg-dark-surface-container-high" href="tel:+919594967751" title="Call Now">
+<span class="material-symbols-outlined text-title-md">call</span>
+</a>
+</aside>
+<!-- ===================================================================== -->
+<!-- COOKIE CONSENT POPUP (Mobile Bottom Sheet)                            -->
+<!-- ===================================================================== -->
+<div aria-labelledby="cookie-modal-title" aria-modal="false" class="fixed bottom-3 inset-x-3 z-50" id="cookie-banner" role="dialog">
+<div class="w-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant rounded-md p-gutter-lg shadow-xl flex flex-col gap-gutter-sm">
+<div class="flex items-start justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-xs">
+<span class="material-symbols-outlined text-dark-error">cookie</span>
+<h3 class="font-title text-title-md text-dark-on-surface" id="cookie-modal-title">Cookie &amp; Analytics Consent</h3>
+</div>
+<button aria-label="Dismiss cookie popup" class="text-dark-on-surface-variant" onclick="setCookieConsent('essential')" type="button">
+<span class="material-symbols-outlined text-label-lg">close</span>
+</button>
+</div>
+<p class="font-body text-body-sm text-dark-on-surface-variant">We use essential storage for form protection and optional first-party analytics to improve service pages.</p>
+<div class="grid grid-cols-2 gap-gutter-sm">
+<button class="py-gutter-xs rounded-DEFAULT border border-dark-outline-variant font-label text-label-md" onclick="setCookieConsent('essential')" type="button">Decline</button>
+<button class="py-gutter-xs rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md" onclick="setCookieConsent('all')" type="button">Accept</button>
+</div>
+</div>
+</div>
+<!-- ===================================================================== -->
+<!-- LEAVE A REVIEW POPUP MODAL                                            -->
+<!-- ===================================================================== -->
+<div aria-labelledby="review-modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-scrim/60" id="review-modal" role="dialog">
+<form class="w-full max-w-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded-md p-gutter-xl shadow-lg flex flex-col gap-gutter-md" id="review-form" novalidate="" onsubmit="handleReviewSubmit(event)">
+<div class="flex items-start justify-between gap-gutter-sm">
+<div>
+<span class="font-label text-label-sm text-light-error uppercase tracking-wider">Client Feedback</span>
+<h3 class="font-headline text-headline-md text-light-on-surface" id="review-modal-title">Share Your Review</h3>
+</div>
+<button aria-label="Close review modal" class="p-gutter-xs rounded-DEFAULT text-light-on-surface-variant" onclick="closeReviewModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-sm" for="rev-name">Your Name <span class="text-light-error">*</span></label>
+<input class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md" id="rev-name" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-sm" for="rev-company">Company / Building</label>
+<input class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md" id="rev-company" type="text"/>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-sm">Rating</span>
+<div class="flex items-center gap-gutter-xs" id="rev-stars">
+<button aria-label="1 star" class="rev-star text-warning" onclick="setReviewRating(1)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="2 stars" class="rev-star text-warning" onclick="setReviewRating(2)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="3 stars" class="rev-star text-warning" onclick="setReviewRating(3)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="4 stars" class="rev-star text-warning" onclick="setReviewRating(4)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+<button aria-label="5 stars" class="rev-star text-warning" onclick="setReviewRating(5)" type="button"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">star</span></button>
+</div>
+</div>
+<div class="flex flex-col gap-gutter-xs">
+<label class="font-label text-label-sm" for="rev-text">Your Feedback <span class="text-light-error">*</span></label>
+<textarea class="rounded-DEFAULT border-light-outline-variant bg-light-surface-container-low font-body text-body-md" id="rev-text" placeholder="Share your experience..." required="" rows="3"></textarea>
+</div>
+<div class="hidden rounded-DEFAULT bg-success-container text-on-success-container p-gutter-sm font-body text-body-sm" id="rev-success">
+        Backup preview only: review was not submitted.
+      </div>
+<div class="grid grid-cols-2 gap-gutter-sm">
+<button class="py-gutter-sm rounded-DEFAULT border border-light-outline-variant font-label text-label-md" onclick="closeReviewModal()" type="button">Cancel</button>
+<button class="py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md" type="submit">Submit Review</button>
+</div>
+</form>
+</div>
+<!-- ===================================================================== -->
+<!-- CLIENT ROUTER, DYNAMIC LOADERS & FORM VALIDATION                      -->
+<!-- ===================================================================== -->
+
+</template><script>const CURRENT="projects", ROUTES={"home": "index.html", "about": "about.html", "services": "services.html", "projects": "projects.html", "contact": "contact.html", "privacy-policy": "privacy.html"}; const mq=matchMedia("(max-width: 767px)"); document.body.append(document.getElementById("layout-"+(mq.matches?1:0)).content.cloneNode(true)); document.querySelectorAll("template").forEach(t=>t.remove()); const script=document.createElement("script");script.src=mq.matches?"assets/mobile.js":"assets/desktop.js";document.body.append(script);mq.addEventListener("change",()=>location.reload());</script></body></html>

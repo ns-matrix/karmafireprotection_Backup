@@ -1,0 +1,159 @@
+
+    let cookieDecided = false;
+    try { cookieDecided = Boolean(localStorage.getItem('karma_cookie_consent')); } catch (_) {}
+
+    const PUBLIC_PROJECTS = [
+      { title: 'Bhiwandi Hydrant Ring Main', client: 'Apex Logistics Hub', location: 'Bhiwandi, MH', category: 'Fire Hydrant System', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDFszxgJ1PmcLjTnVhlMTIIxvFUdxOixZ4qVkKwxOKV4s5UkjpbV7zAnorDFpgY5VwmYCt_CJK76PqOazmH-9K56RoBYBWe1vIngxZnO0uEoenaBoEQXDg0oJ13frP82R9VUCwTP8FlHTAXsRmL3U2dyWlnKemA3__zIUpJNM8dKH5dmc80b2oPo5jesHV2cB09FL1qZZ5yBKDMylEJT40ZklZ1K5acjrbpaQimBQc75R5gdJKw_4aqVw', desc: 'Complete external hydrant ring main, pump house manifold, and riser network.' },
+      { title: 'Crescent ICU Gas Suppression', client: 'Crescent Multispeciality', location: 'Pune, MH', category: 'Fire Suppression System', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCrQOaRHJzYpy4pPXzQVThbWdBq1sRFCT0jkaOONbgOgzWiuopWKRF5cRTk_IKtLbIs6rgPH_oZKKabDHG6kgmvAF41ZpjsKEcgT172BmbuhDhnp78WdCDswTg-ID_h1IJrWqdl0_YwLXsXe33wZjlm2wZ7oJbj1r78sARpgwY2mfWerHMHbdvDtCEFn1pJm2Q7Ks6p-vpJejho8E5bVNcXbK_JXJUSTDsCisIv4u2Vsjja2xHnzrwa9gSvtIk', desc: 'Clean-agent enclosure protection and cross-zone detection for critical hospital wings.' },
+      { title: 'Zenith Tower Alarm Retrofit', client: 'Zenith IT Park', location: 'Navi Mumbai, MH', category: 'Fire Alarm System', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBBiB_fVAwP-7NRWM70NzVntN6Emucq0ktRGedoL1ohZ9lT61hGPXcEfD-NvF6XieNvRBTmEABLbNwt6zp3L3mhjZY3_onevmEs8u4LqMXomom9qsmCXtIkPOya8DLl7Erwk8Jg6oQlqPOFOVAFDVvk2Qb1pTPmCIzzLEBY-gWkjErTosm9jTjYRij8WAyYOfG4_PBAzmWCXOEydmYtmpKxby5wZbJp8zTVFHK56hM55Z98CErq', desc: 'Multi-floor addressable detection loop upgrade and PA integration.' }
+    ];
+
+    const PUBLIC_TEAM = [
+      { name: 'Vikram Deshmukh', role: 'Operations Lead', dept: 'Project Execution', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBp01NwGv-bIASB2qqymThvRV6ukD1IdlsTfAMoxn0ZptY4zGe1kvqHLWCJg1XWRuLAxiuiBdJWgrbFqDab25jeiExMkljuYSDssD8hcfgNJeIlyH8fUMpCvQ0fXTVZHm5CJMcfw4AzfGwQHd45vfclqwzr4aawclGvu5OWTsGgRshNxAWV5ir_Hm0OqGtSo6kO-uzr3MRCQEGnHMK8Olz0cdMyED9GHdYaG2DdmWiFGlfaBo0', bio: 'Coordinates site engineering, client handovers, and multi-site fire safety deployments.' },
+      { name: 'Rohan Kulkarni', role: 'Lead Survey Engineer', dept: 'Surveys & Audits', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDNJgECl8xMWQjPsKlfivLDDwq7ArHcySZfrMaDAsev-shq4RqtF02pIetX6z-kfSvofMspYxoTwpYlpDtcTdnshEneYkwGuCtVWmVURzA9l5_O00P9_Img4H9b7xmrpmkOVqQkGDaZOm70JS5PznH6lZ0S_09-5CEiousiH9V0uXMzKhl19hxtlTch_STIZpBhq1vAOvOIiAF5oWOfm3PuWWW8-UyTPcQY7-IiePg8NuQ3Dw', bio: 'Conducts building hazard assessments, hydraulic pressure checks, and audit reporting.' },
+      { name: 'Amitabh Verma', role: 'Senior Service Technician', dept: 'AMC & Maintenance', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAB6L2LDp4V2EYlqxC791vaHgVeYJm5__aVh-PFuM8963bw6emCGRQ0hLNultr_6aw4aV5yDUTV9L6vzZkIItGrF5jd-avkEmMk65Ax7FtDCOQ868ePBtCmuIyk42JJW_9zHJCRFNS-zEopL24QJwEwJE2ha91H3TqW1USf_nxQsljMHw7f8r9OOBYvFF8Ife9XpOVJH2_6PffALTPo7QoVzEs-qTIw3_z90BZ2ohknyARTynBy', bio: 'Manages preventive maintenance schedules, pump testing, and breakdown resolution.' }
+    ];
+
+    const PUBLIC_REVIEWS = [
+      { reviewer: 'Rajeshwari Nair', company: 'Apex Logistics Hub', rating: 5, approved: true, text: 'The hydrant ring main installation and pump room commissioning at our Bhiwandi warehouse were executed cleanly and documented thoroughly.' },
+      { reviewer: 'Siddharth Mehta', company: 'Crescent Multispeciality', rating: 5, approved: true, text: 'Reliable hospital safety audits and prompt AMC inspection visits across our main wing and critical care enclosures.' },
+      { reviewer: 'Ananya Chatterjee', company: 'Zenith IT Park', rating: 5, approved: true, text: 'Clear communication during our multi-floor fire alarm loop upgrade with minimal disruption to building tenants.' }
+    ];
+
+    function renderDynamicData() {
+      const projectCard = p => `
+        <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+          <img src="${p.img}" alt="${p.title}" loading="lazy" class="w-full h-40 object-cover" />
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-error">${p.category}</span>
+            <h3 class="font-title text-title-md text-light-on-surface">${p.title}</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${p.client} · ${p.location}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">${p.desc}</p>
+          </div>
+        </article>
+      `;
+      if(document.getElementById('home-projects-grid')) document.getElementById('home-projects-grid').innerHTML = PUBLIC_PROJECTS.map(projectCard).join('');
+      if(document.getElementById('all-projects-grid')) document.getElementById('all-projects-grid').innerHTML = PUBLIC_PROJECTS.map(projectCard).join('');
+
+      if(document.getElementById('about-team-grid')) document.getElementById('about-team-grid').innerHTML = PUBLIC_TEAM.map(t => `
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
+          <img src="${t.img}" alt="${t.name} — ${t.role}" loading="lazy" class="w-full h-52 object-cover object-top" />
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-error">${t.dept}</span>
+            <h3 class="font-title text-title-md text-light-on-surface">${t.name}</h3>
+            <p class="font-label text-label-sm text-light-on-surface-variant">${t.role}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">${t.bio}</p>
+          </div>
+        </article>
+      `).join('');
+
+      const approvedReviews = PUBLIC_REVIEWS.filter(r => r.approved);
+      const reviewCard = r => `
+        <article class="snap-start shrink-0 w-[85%] p-gutter-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-warning" aria-label="${r.rating} out of 5 stars">
+              ${Array.from({ length: r.rating }).map(() => '<span class="material-symbols-outlined text-title-md" style="font-variation-settings: \'FILL\' 1;">star</span>').join('')}
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface">"${r.text}"</p>
+          </div>
+          <div class="pt-gutter-xs border-t border-light-outline-variant">
+            <p class="font-title text-title-md text-light-on-surface">${r.reviewer}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${r.company}</p>
+          </div>
+        </article>
+      `;
+      if(document.getElementById('home-reviews-grid')) document.getElementById('home-reviews-grid').innerHTML = approvedReviews.map(reviewCard).join('');
+      if(document.getElementById('projects-reviews-grid')) document.getElementById('projects-reviews-grid').innerHTML = approvedReviews.map(reviewCard).join('');
+    }
+
+    function navigateTo(pageId, anchorId=null) {const routes=ROUTES; if(pageId===CURRENT){if(anchorId) scrollToAnchor(anchorId);else window.scrollTo(0,0);return;} location.href=routes[pageId]+(anchorId?'#'+anchorId:'');}
+    function scrollToAnchor(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function requestQuoteForService(serviceName) {
+      location.href='contact.html?service='+encodeURIComponent(serviceName);
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById('mobile-menu').classList.toggle('hidden', !open);
+    }
+
+    function openReviewModal() {
+      document.getElementById('rev-success').classList.add('hidden');
+      document.getElementById('review-modal').classList.remove('hidden');
+    }
+
+    function closeReviewModal() {
+      document.getElementById('review-modal').classList.add('hidden');
+    }
+
+    function openCookiePopup() {
+      document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+
+    function setCookieConsent(level) {
+      cookieDecided = true;
+      try { localStorage.setItem('karma_cookie_consent', level); } catch (_) {}
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      if (document.getElementById('website').value.trim() !== '') return;
+
+      const checks = [
+        { id: 'lead-name', err: 'err-name', valid: v => v.trim().length >= 2 },
+        { id: 'lead-phone', err: 'err-phone', valid: v => v.replace(/\D/g, '').length >= 10 },
+        { id: 'lead-email', err: 'err-email', valid: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+        { id: 'lead-building', err: 'err-building', valid: v => v.trim() !== '' },
+        { id: 'lead-service', err: 'err-service', valid: v => v.trim() !== '' },
+        { id: 'lead-location', err: 'err-location', valid: v => v.trim().length >= 2 }
+      ];
+
+      let firstInvalid = null;
+      checks.forEach(c => {
+        const input = document.getElementById(c.id);
+        const ok = c.valid(input.value);
+        document.getElementById(c.err).classList.toggle('hidden', ok);
+        if (!ok && !firstInvalid) firstInvalid = input;
+      });
+
+      const consent = document.getElementById('lead-consent');
+      const consentOk = consent.checked;
+      document.getElementById('err-consent').classList.toggle('hidden', consentOk);
+      if (!consentOk && !firstInvalid) firstInvalid = consent;
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      document.getElementById('form-success').classList.remove('hidden');
+      document.getElementById('lead-form').reset();
+    }
+
+    let selectedReviewRating = 5;
+    function setReviewRating(val) {
+      selectedReviewRating = val;
+      document.querySelectorAll('.rev-star').forEach((btn, idx) => {
+        btn.classList.toggle('text-warning', idx < val);
+        btn.classList.toggle('text-light-outline-variant', idx >= val);
+      });
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('rev-name');
+      const text = document.getElementById('rev-text');
+      if (name.value.trim().length < 2) { name.focus(); return; }
+      if (text.value.trim().length < 5) { text.focus(); return; }
+      document.getElementById('rev-success').classList.remove('hidden');
+      document.getElementById('review-form').reset();
+      setReviewRating(5);
+    }
+
+    renderDynamicData();
+    if(CURRENT==='home' && !cookieDecided) document.getElementById('cookie-banner').classList.remove('hidden'); else document.getElementById('cookie-banner').classList.add('hidden'); const service=new URLSearchParams(location.search).get('service'); if(service && document.getElementById('lead-service')) document.getElementById('lead-service').value=service; if(location.hash) setTimeout(()=>scrollToAnchor(location.hash.slice(1)),100); document.querySelectorAll('.nav-link').forEach(b=>{if(b.dataset.nav===CURRENT){b.classList.remove('text-dark-secondary');b.classList.add('text-dark-error');}});
+  
