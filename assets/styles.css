@@ -40,3 +40,13 @@ header.sticky img[alt="Karma Fire Protection LLP"]{display:block;flex-shrink:0;w
 
 /* Readable public typography and form controls. */
 body{font-size:16px;line-height:1.55} main input:not([type=checkbox]):not([type=radio]),main select,main textarea{font-size:16px;line-height:1.5} footer a{overflow-wrap:anywhere} @media(max-width:767px){body{font-size:16px} header nav{line-height:1.4}}
+
+/* Fluid typography overrides, including standard Tailwind utilities. */
+body{font-size:clamp(1.0625rem,1.02rem + .19vw,1.1875rem);line-height:1.6}
+body .text-xs{font-size:clamp(.875rem,.84rem + .15vw,1rem);line-height:1.5}
+body .text-sm{font-size:clamp(.9375rem,.9rem + .18vw,1.0625rem);line-height:1.5}
+body .text-base{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem);line-height:1.55}
+main input:not([type=checkbox]):not([type=radio]),main select,main textarea{font-size:clamp(1.0625rem,1rem + .25vw,1.1875rem)}
+header.sticky img[alt="Karma Fire Protection LLP"]{height:clamp(42px,3.7vw,54px);width:auto;max-width:clamp(145px,15vw,205px);object-fit:contain}
+header.sticky>div:first-child{min-height:70px;height:auto;padding-block:8px}
+@media(max-width:767px){header.sticky>div:first-child{min-height:64px}header.sticky img[alt="Karma Fire Protection LLP"]{height:44px;max-width:155px}}
