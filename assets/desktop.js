@@ -171,9 +171,9 @@ async function kfpRequest(table,method='GET',body,query=''){
 }
 const kfpEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kfpImage=s=>/^https:\/\//i.test(s||'')?kfpEscape(s):'assets/logo.png';
-async function kfpRefresh(){
+let kfpRefreshVersion=0;async function kfpRefresh(){const version=++kfpRefreshVersion;
  const [social,settings,team,reviews,projects]=await Promise.all(['social_links','website_settings','team_members','reviews','projects'].map(t=>kfpRequest(t)));
- const cfg=settings.find(x=>x.id==='main')?.data||{};
+ if(version!==kfpRefreshVersion)return;const cfg=settings.find(x=>x.id==='main')?.data||{};
 
  const icons={whatsapp:'WA',instagram:'◎',facebook:'f',linkedin:'in',twitter:'𝕏',youtube:'▶'};
  const dock=document.querySelector('aside[aria-label="Social Media Shortcuts"]');
@@ -192,9 +192,10 @@ handleLeadSubmit=function(e){e.preventDefault();if(kfpValue('website'))return;if
 PUBLIC_TEAM.length=PUBLIC_PROJECTS.length=PUBLIC_REVIEWS.length=0;renderDynamicData();
 kfpRefresh().catch(console.error);setInterval(()=>kfpRefresh().catch(console.error),5000);
 
-async function kfpExtras(){
- const [services,settings]=await Promise.all([kfpRequest('services'),kfpRequest('website_settings')]);const cfg=settings.find(x=>x.id==='main')?.data||{};
- if(CURRENT==='services'){let grid=document.getElementById('kfp-live-services');if(!grid){grid=document.createElement('section');grid.id='kfp-live-services';grid.className='grid gap-4 p-6';(document.querySelector('main')||document.body).append(grid)}grid.replaceChildren();for(const row of services){const a=document.createElement('article');a.className='border rounded p-4';const h=document.createElement('h3');h.textContent=row.data.name;const p=document.createElement('p');p.textContent=row.data.desc;a.append(h,p);grid.append(a)}}
+let kfpExtrasVersion=0;async function kfpExtras(){const version=++kfpExtrasVersion;
+ const [services,settings]=await Promise.all([kfpRequest('services'),kfpRequest('website_settings')]);if(version!==kfpExtrasVersion)return;const cfg=settings.find(x=>x.id==='main')?.data||{};
+ if(CURRENT==='services'){let grid=document.getElementById('kfp-live-services');const page=document.getElementById('page-services');if(!grid&&page){grid=document.createElement('section');grid.id='kfp-live-services';grid.className='kfp-public-services';page.append(grid)}if(grid){grid.replaceChildren();const staticNames=new Map([...page.querySelectorAll('article[id]')].map(a=>[a.querySelector('h2')?.textContent.trim().toLowerCase(),a]));for(const row of new Map(services.map(x=>[x.id,x])).values()){const v=row.data||{},name=String(v.name||'').trim();const existing=staticNames.get(name.toLowerCase());if(existing){const img=existing.querySelector('img');if(img&&v.img)img.src=kfpImage(v.img);continue}const card=document.createElement('article');card.className='kfp-public-service-card';if(v.img){const img=document.createElement('img');img.src=kfpImage(v.img);img.alt=name;img.loading='lazy';card.append(img)}const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=v.desc||'';card.append(h,p);grid.append(card)}}}
+
  if(CURRENT==='contact'){const boxes=[...document.querySelectorAll('[data-kfp-map]')];const box=boxes.shift();boxes.forEach(x=>x.remove());document.querySelectorAll('iframe[src*="google.com/maps/embed"],iframe#kfp-map').forEach(x=>{if(!box?.contains(x))x.remove()});if(box){const valid=cfg.mapPublished!==false&&/^https:\/\/www\.google\.com\/maps\/embed\?/.test(cfg.mapUrl||'');box.hidden=!valid;const frame=box.querySelector('iframe');if(!valid)frame.removeAttribute('src');else if(frame.getAttribute('src')!==cfg.mapUrl)frame.setAttribute('src',cfg.mapUrl);}}
 }
 (async()=>{const sdk=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');const db=sdk.createClient(KFP_URL,KFP_KEY,{auth:{persistSession:false,autoRefreshToken:false}});const c=db.channel('backup-public');for(const t of ['social_links','website_settings','team_members','reviews','projects','services'])c.on('postgres_changes',{event:'*',schema:'public',table:'kfp_backup_'+t},()=>{kfpRefresh().catch(console.error);kfpExtras().catch(console.error)});c.subscribe();await kfpExtras()})().catch(console.error);
