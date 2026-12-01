@@ -50,3 +50,5 @@ main input:not([type=checkbox]):not([type=radio]),main select,main textarea{font
 header.sticky img[alt="Karma Fire Protection LLP"]{height:clamp(42px,3.7vw,54px);width:auto;max-width:clamp(145px,15vw,205px);object-fit:contain}
 header.sticky>div:first-child{min-height:70px;height:auto;padding-block:8px}
 @media(max-width:767px){header.sticky>div:first-child{min-height:64px}header.sticky img[alt="Karma Fire Protection LLP"]{height:44px;max-width:155px}}
+
+#home-projects-grid article>img,#all-projects-grid article>img,.kfp-public-service-card>img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}#about-team-grid article>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center}.kfp-public-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;padding:clamp(16px,3vw,40px)}.kfp-public-service-card{overflow:hidden;border:1px solid #dce4f0;border-radius:12px;background:white}.kfp-public-service-card h3,.kfp-public-service-card p{padding:10px 16px;overflow-wrap:anywhere}
