@@ -167,10 +167,12 @@ const kfpImage=s=>/^https:\/\//i.test(s||'')?kfpEscape(s):'assets/logo.png';
 async function kfpRefresh(){
  const [social,settings,team,reviews,projects]=await Promise.all(['social_links','website_settings','team_members','reviews','projects'].map(t=>kfpRequest(t)));
  const cfg=settings.find(x=>x.id==='main')?.data||{};
- for(const a of document.querySelectorAll('a[href]')){
- const href=a.getAttribute('href');const channel=/wa\.me|whatsapp\.com/i.test(href)?'whatsapp':/instagram\.com/i.test(href)?'instagram':/facebook\.com/i.test(href)?'facebook':/linkedin\.com/i.test(href)?'linkedin':null;
- if(channel){const row=social.find(x=>x.id===channel);a.style.display=row&&cfg.dockVisible!==false&&/^https:\/\//i.test(row.url)?'':'none';if(row&&/^https:\/\//i.test(row.url))a.href=row.url;}
- }
+
+ const icons={whatsapp:'WA',instagram:'◎',facebook:'f',linkedin:'in',twitter:'𝕏',youtube:'▶'};
+ const dock=document.querySelector('aside[aria-label="Social Media Shortcuts"]');
+ function socialUrl(row){try{const u=new URL(row.url);if(u.protocol!=='https:')return '';if(row.id==='whatsapp'&&row.message)u.searchParams.set('text',row.message);return u.href}catch{return ''}}
+ if(dock){dock.replaceChildren();for(const row of social){const href=socialUrl(row);if(!row.published||!href||cfg.dockVisible===false)continue;const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.title=row.label;a.setAttribute('aria-label',row.label);a.textContent=icons[row.id]||'↗';a.style.cssText='display:flex;align-items:center;justify-content:center;background:'+({whatsapp:'#128c4a',instagram:'#a52d75',facebook:'#1877f2',linkedin:'#0a66c2',twitter:'#111',youtube:'#c00'}[row.id]||'#0f244a')+';color:white;font-weight:700;font-size:17px';dock.append(a)}}
+ for(const a of document.querySelectorAll('a[href]')){if(dock?.contains(a))continue;const href=a.getAttribute('href');const channel=/wa\\.me|whatsapp\\.com/i.test(href)?'whatsapp':/instagram\\.com/i.test(href)?'instagram':/facebook\\.com/i.test(href)?'facebook':/linkedin\\.com/i.test(href)?'linkedin':null;if(channel){const row=social.find(x=>x.id===channel);const url=row&&socialUrl(row);a.style.display=url?'':'none';if(url)a.href=url}}
  PUBLIC_TEAM.splice(0,Infinity,...team.map(x=>({...Object.fromEntries(Object.entries(x.data).map(([k,v])=>[k,kfpEscape(v)])),img:kfpImage(x.data.img)})));
  PUBLIC_PROJECTS.splice(0,Infinity,...projects.map(x=>({...Object.fromEntries(Object.entries(x.data).map(([k,v])=>[k,kfpEscape(v)])),img:kfpImage(x.data.img)})));
  PUBLIC_REVIEWS.splice(0,Infinity,...reviews.map(x=>({reviewer:kfpEscape(x.reviewer),company:kfpEscape(x.company),rating:x.rating,approved:true,text:kfpEscape(x.body+(x.reply?' — Company reply: '+x.reply:''))})));
