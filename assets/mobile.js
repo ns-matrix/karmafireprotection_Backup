@@ -213,3 +213,27 @@ setInterval(()=>kfpExtras().catch(console.error),5000);
  document.addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a||a.closest('#cookie-banner,form'))return;const href=a.getAttribute('href')||'';const category=/wa\.me|whatsapp/i.test(href)?'whatsapp':/instagram/i.test(href)?'instagram':href.startsWith('tel:')?'phone':href.startsWith('mailto:')?'email':a.dataset.nav?'navigation':'button';event('click',{category})});
  setInterval(()=>{if(document.visibilityState==='visible'&&allowed())event('heartbeat',{elapsed_seconds:Math.round((Date.now()-start)/1000)})},30000);
 })();
+
+/* GA4 basic consent mode: load only after explicit analytics opt-in. */
+(()=>{
+ const id='G-W4ZEQH12V3', disabled='ga-disable-'+id;
+ const accepted=()=>document.cookie.split('; ').includes('kfp_consent=accepted');
+ let loaded=false;
+ const consent={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+ window.dataLayer=window.dataLayer||[];
+ window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+ window[disabled]=true;
+ window.gtag('consent','default',{...consent,analytics_storage:'denied'});
+ function sync(){
+  if(!accepted()){window[disabled]=true;if(loaded)window.gtag('consent','update',{...consent,analytics_storage:'denied'});return}
+  window[disabled]=false;window.gtag('consent','update',{...consent,analytics_storage:'granted'});
+  if(loaded)return;loaded=true;
+  window.gtag('js',new Date());
+  window.gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:'/karmafireprotection_Backup/'});
+  window.gtag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:document.referrer?document.referrer.split('?')[0].split('#')[0]:'',page_title:document.title});
+  const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);
+ }
+ const previous=setCookieConsent;setCookieConsent=function(level){previous(level);sync()};
+ sync();
+ document.addEventListener('click',e=>{if(!accepted()||!loaded)return;const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href')||'';const category=/wa\.me|whatsapp/i.test(href)?'whatsapp':/instagram\.com/i.test(href)?'instagram':href.startsWith('tel:')?'phone':href.startsWith('mailto:')?'email':null;if(category)window.gtag('event','contact_click',{contact_channel:category})});
+})();
