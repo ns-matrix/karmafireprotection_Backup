@@ -203,7 +203,7 @@ setInterval(()=>kfpExtras().catch(console.error),5000);
 
 /* Consent-based first-party analytics. No form values or external cookie access. */
 (()=>{
- const path='/karmafireprotection_Backup/';
+ const path=new URL('./', window.location.href).pathname;
  const get=n=>document.cookie.split('; ').find(x=>x.startsWith(n+'='))?.split('=')[1]||'';
  const put=(n,v,age)=>{document.cookie=n+'='+v+'; Path='+path+'; Max-Age='+age+'; SameSite=Lax; Secure'};
  const device=()=>/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobile|Android|iPhone/i.test(navigator.userAgent)?'mobile':'desktop';
@@ -239,7 +239,7 @@ setInterval(()=>kfpExtras().catch(console.error),5000);
   window[disabled]=false;window.gtag('consent','update',{...consent,analytics_storage:'granted'});
   if(loaded)return;loaded=true;
   window.gtag('js',new Date());
-  window.gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:'/karmafireprotection_Backup/'});
+  window.gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_path:new URL('./', window.location.href).pathname});
   window.gtag('event','page_view',{page_location:location.origin+location.pathname,page_referrer:document.referrer?document.referrer.split('?')[0].split('#')[0]:'',page_title:document.title});
   const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(tag);
  }
