@@ -323,3 +323,5 @@ textarea.kfp-field{min-height:88px;resize:vertical}
  #view-container .kfp-user-form{padding:12px}
  #view-container .kfp-review-actions .kfp-btn{font-size:14px}
 }
+
+#view-container .kfp-user-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#view-container .kfp-user-actions button{width:auto;flex:0 1 auto}#view-container .kfp-user-actions button[data-action="save changes"],#view-container .kfp-user-actions button[data-action="send invitation"]{background:#b91c1c;color:white}#view-container .kfp-user-actions button[data-action="cancel"],#view-container .kfp-user-actions button[data-action="clear permissions"]{background:white;color:#334155;border:1px solid #cbd5e1}@media(max-width:767px){#view-container .kfp-user-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#view-container .kfp-user-actions button{width:100%;min-width:0;white-space:normal}}
