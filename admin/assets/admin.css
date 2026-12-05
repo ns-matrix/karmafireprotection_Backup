@@ -259,3 +259,27 @@ textarea.kfp-field{min-height:88px;resize:vertical}
  #app-shell header button[onclick="renderView()"] span:not(.material-symbols-outlined){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  #app-shell header .mobile-menu-button:active,#app-shell header button[onclick="renderView()"]:active{background:#f1f5f9}
 }
+
+/* Readable admin typography and consistent icon/button alignment. */
+#app-shell{font-size:15px;line-height:1.55}
+#app-shell [hidden]{display:none!important}
+#app-shell #sidebar-nav button{display:flex;align-items:center;justify-content:flex-start;gap:12px;font-size:15px;min-height:46px;text-align:left}
+#app-shell #sidebar-nav button .material-symbols-outlined{font-size:22px;flex:0 0 22px}
+#app-shell #sidebar-nav button span:not(.material-symbols-outlined){min-width:0;overflow-wrap:anywhere}
+#view-container{font-size:15px;line-height:1.6}
+#view-container h2{font-size:20px!important;line-height:1.35}
+#view-container h3{font-size:17px;line-height:1.4}
+#view-container td,#view-container th{font-size:14px}
+#view-container .kfp-btn,#view-container .kfp-action,.kfp-editor-dialog .kfp-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.4;min-height:44px;vertical-align:middle}
+#view-container button .material-symbols-outlined,.kfp-editor-dialog button .material-symbols-outlined{flex-shrink:0;font-size:20px}
+#view-container .kfp-field,#view-container select,#view-container textarea{font-size:16px}
+#view-container .kfp-settings-nav button{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+#view-container .kfp-check-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;font-size:15px}
+#view-container .kfp-access-panel{display:grid;gap:16px;min-width:0}
+#view-container .kfp-access-accounts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+#view-container .kfp-access-accounts>section{min-width:0;overflow-wrap:anywhere;border-color:#e2e8f0;border-radius:12px}
+#view-container .kfp-access-accounts>section h2{font-size:17px!important}
+#view-container .kfp-access-accounts button{margin:4px 6px 4px 0}
+#view-container .kfp-user-form{scroll-margin-top:80px}
+@media(max-width:767px){#page-title{font-size:24px!important}#view-container .kfp-access-accounts{grid-template-columns:1fr}#view-container .kfp-access-accounts button{max-width:100%;white-space:normal}}
+@media(min-width:768px){#page-title{font-size:30px!important}}
