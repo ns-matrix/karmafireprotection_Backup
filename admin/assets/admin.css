@@ -237,3 +237,5 @@ textarea.kfp-field{min-height:88px;resize:vertical}
 }
 
 .kfp-crop-ratios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.kfp-crop-ratios canvas{width:100%;height:auto;border:1px solid #cbd5e1}.kfp-crop-ratios strong{display:block;font-size:12px;margin-bottom:6px}.kfp-recent-item{padding:12px 0;border-bottom:1px solid #e2e8f0;display:grid;gap:4px;overflow-wrap:anywhere}.kfp-recent-item small{color:#64748b}.kfp-recent-item p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.kfp-mobile-brand{display:none} @media(max-width:767px){#app-shell header{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;min-height:60px;padding:10px 16px!important;gap:12px!important}#app-shell header>div{display:none!important}#app-shell header .kfp-mobile-brand{display:block;width:auto;max-width:145px;height:36px;object-fit:contain;background:#0e1422;border-radius:5px;padding:4px}#app-shell aside button[title='Sign Out']{display:none!important}}
