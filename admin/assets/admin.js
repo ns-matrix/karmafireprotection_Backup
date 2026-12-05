@@ -71,3 +71,132 @@ function editor(row){root.querySelector('[data-editing]')?.remove();const p=pane
 if(n!=='enquiries')root.append(button('Add record',()=>editor(null)));const grid=el('div',null,'kfp-content-grid');root.append(grid);for(const row of data){const v=row.data||row;const p=el('article',null,'kfp-content-card');grid.append(p);if(v.img){const img=el('img');try{const u=new URL(v.img,location.href);if(u.protocol==='https:'){img.src=u.href;img.alt=v.name||v.title||'Content image';img.loading='lazy';img.className='kfp-card-image '+(n==='team_members'?'portrait':'');img.onerror=()=>{img.replaceWith(el('div','Image unavailable','kfp-image-empty'))};p.append(img)}}catch{}}const body=el('div',null,'kfp-card-body');p.append(body);body.append(el('small',(row.published||row.approved)?'Published':'Hidden'),el('h3',v.name||v.title||v.reviewer||'Untitled'));for(const k of ['role','dept','subName','client','location','category','company','rating','bio','desc','body','reply'])if(v[k])body.append(el('p',k==='rating'?'Rating: '+v[k]+'/5':String(v[k])));body.append(button('Edit',()=>editor(row)),button('Delete',async()=>{if(confirm('Delete this record?')){check(await db.from(table(n)).delete().eq('id',row.id));await renderView()}}))}
 }
 (async()=>{showAuth(false);const form=document.querySelector('#login-view form');form.classList.add('kfp-login-form');form.replaceChildren();const brand=el('img');brand.src='../assets/logo.png';brand.alt='Karma Fire Protection LLP';brand.className='kfp-login-brand';form.append(brand,el('h2','Welcome back','kfp-login-title'),el('p','Sign in to manage your website.','kfp-login-subtitle'));const email=field(form,'Email address','','email');email.id='kfp-email';email.required=true;email.autocomplete='username';email.placeholder='Enter your email';const pw=field(form,'Password','','password');pw.id='kfp-password';pw.required=true;pw.autocomplete='current-password';pw.placeholder='Enter your password';const toggle=el('button','Show','kfp-password-toggle');toggle.type='button';toggle.setAttribute('aria-controls',pw.id);toggle.setAttribute('aria-pressed','false');pw.parentElement.classList.add('kfp-password-field');pw.parentElement.append(toggle);toggle.onclick=()=>{const visible=pw.type==='password';pw.type=visible?'text':'password';toggle.textContent=visible?'Hide':'Show';toggle.setAttribute('aria-pressed',String(visible))};const rememberLabel=el('label',null,'kfp-remember-row');const remember=el('input');remember.type='checkbox';remember.id='kfp-remember';remember.checked=localStorage.getItem('kfp-admin-remember')!=='no';rememberLabel.append(remember,el('span','Keep me signed in on this device'));form.append(rememberLabel);const submit=el('button','Sign in','kfp-login-submit');submit.type='submit';submit.disabled=true;const status=el('p','','kfp-login-status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');form.append(submit,status,el('p','Authorized administrators only','kfp-login-footer'));form.addEventListener('submit',async e=>{e.preventDefault();e.stopImmediatePropagation();if(submit.disabled)return;submit.disabled=true;submit.textContent='Signing in…';status.textContent='';try{localStorage.setItem('kfp-admin-remember',remember.checked?'yes':'no');check(await db.auth.signInWithPassword({email:email.value.trim(),password:pw.value}));await authorize();pw.value=''}catch(err){status.textContent=err.message||'Unable to sign in. Try again.'}finally{submit.disabled=false;submit.textContent='Sign in'}},true);$('app-shell').classList.add('hidden');const banner=document.querySelector('.preview-banner');if(banner)banner.hidden=true;$('sidebar-nav').replaceChildren(...tabs.map(([id,label])=>{const b=button('',()=>goTab(id));b.dataset.tab=id;b.append(glyph(navIcons[id]),el('span',label));return b}));const sdk=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');db=sdk.createClient(URL_BASE,KEY,{auth:{storageKey:'kfp-backup-admin',persistSession:true,autoRefreshToken:true,storage:{getItem(k){return sessionStorage.getItem(k)||localStorage.getItem(k)},setItem(k,v){if(localStorage.getItem('kfp-admin-remember')==='no'){localStorage.removeItem(k);sessionStorage.setItem(k,v)}else{sessionStorage.removeItem(k);localStorage.setItem(k,v)}},removeItem(k){sessionStorage.removeItem(k);localStorage.removeItem(k)}}}});status.textContent='Restoring session…';try{const session=check(await db.auth.getSession()).session;if(session)await authorize();status.textContent=''}catch(e){status.textContent='Session could not be restored: '+e.message;showAuth(false)}finally{submit.disabled=false}window.addEventListener('popstate',()=>{if(currentUser)renderView().catch(console.error)});db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentUser=null;showAuth(false);if(channel){db.removeChannel(channel);channel=null}}});document.querySelectorAll('.mobile-bottom a').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').replace('.html','');history.pushState({},'','index.html?tab='+encodeURIComponent(id));renderView().catch(console.error)})})})().catch(e=>{showAuth(false);const form=document.querySelector('#login-view form');if(form){const msg=el('p','Unable to initialize admin: '+e.message+'. Reload to retry.','text-red-700');msg.setAttribute('role','alert');form.append(msg)}});
+
+
+/* Responsive CMS presentation layer. Retains existing Supabase CRUD and auth paths. */
+const __kfpOriginalBuildView=buildView;
+const __kfpCmsDefinitions={
+  services:{title:'Services',singular:'Service',table:'services',fields:[['name','Service title'],['subName','Subtitle'],['desc','Description'],['img','Cover image URL']],search:['name','subName','desc'],meta:[['subName','Subtitle'],['desc','Description']],icon:'construction'},
+  team:{title:'Team',singular:'Team Member',table:'team_members',fields:[['name','Full name'],['role','Designation'],['dept','Department'],['bio','Biography'],['img','Profile photograph URL']],search:['name','role','dept','bio'],meta:[['role','Designation'],['dept','Department'],['bio','Biography']],icon:'groups'},
+  projects:{title:'Projects',singular:'Project',table:'projects',fields:[['title','Project title'],['client','Client'],['location','Location'],['category','Category'],['desc','Description'],['img','Cover image URL']],search:['title','client','location','category','desc'],meta:[['client','Client'],['location','Location'],['category','Category'],['desc','Description']],icon:'folder'}
+};
+function __kfpStatus(published){return el('span',published?'Published':'Unpublished','kfp-status '+(published?'is-published':'is-hidden'))}
+function __kfpIcon(name){const i=glyph(name);i.setAttribute('aria-hidden','true');return i}
+function __kfpAction(label,icon,action,cls=''){
+  const b=button('',action);b.className='kfp-action '+cls;b.append(__kfpIcon(icon),el('span',label));b.setAttribute('aria-label',label);return b;
+}
+function __kfpFieldValue(obj,key){return String(obj?.[key]??'')}
+function __kfpCmsEditor(config,row){
+  const vals=row?.data||row||{},isNew=!row;
+  const d=el('dialog',null,'kfp-editor-dialog');
+  const header=el('header',null,'kfp-editor-header');
+  header.append(el('div',null,'kfp-editor-heading'),__kfpAction('Close','close',()=>d.close(),'is-neutral'));
+  header.firstChild.append(el('small','WEBSITE CONTENT'),el('h2',(isNew?'Add ':'Edit ')+config.singular));
+  d.append(header);
+  const form=el('form',null,'kfp-editor-form');form.method='dialog';d.append(form);
+  const fields={};
+  const info=el('section',null,'kfp-editor-section');info.append(el('h3','01 — '+config.singular+' information'));
+  for(const [key,label] of config.fields){
+    const control=field(info,label,__kfpFieldValue(vals,key),['bio','desc'].includes(key)?'textarea':'text');
+    fields[key]=control;
+    control.setAttribute('autocomplete','off');
+    if(key==='img')control.placeholder='Existing HTTPS image URL or upload below';
+  }
+  form.append(info);
+  const image=fields.img?imageEditor(form,fields.img,config.table):null;
+  const publish=el('section',null,'kfp-editor-section');publish.append(el('h3','02 — Publication settings'));
+  const active=field(publish,'Display on public website','','checkbox');active.checked=!!row?.published;
+  publish.append(el('p','Publication uses the existing website visibility field.','kfp-helper'));form.append(publish);
+  const footer=el('footer',null,'kfp-editor-footer');
+  footer.append(__kfpAction('Cancel','close',()=>d.close(),'is-neutral'));
+  footer.append(__kfpAction('Preview','visibility',()=>{const v=Object.fromEntries(Object.keys(fields).map(k=>[k,fields[k].value]));contentPreview(config.table,v,active.checked)},'is-neutral'));
+  footer.append(__kfpAction('Save '+config.singular,'save',async()=>{
+    if(!fields[config.fields[0][0]].value.trim())throw Error(config.singular+' title/name is required');
+    if(image)await image();
+    const data=Object.fromEntries(Object.keys(fields).map(k=>[k,fields[k].value]));
+    await write(config.table,{data,published:active.checked},row?.id);
+    d.close();
+  },'is-primary'));form.append(footer);
+  d.addEventListener('close',()=>d.remove(),{once:true});
+  document.body.append(d);d.showModal();
+}
+async function __kfpCmsView(root,tab){
+  const cfg=__kfpCmsDefinitions[tab],data=await rows(cfg.table);
+  const content=root;content.dataset.tab=tab;
+  $('page-title').textContent=cfg.title;
+  $('page-subtitle').textContent='Manage '+cfg.title.toLowerCase()+' and their public website visibility.';
+  document.querySelectorAll('#sidebar-nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.tab===tab);
+    if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  const intro=el('div',null,'kfp-cms-intro');
+  intro.append(el('div',null,'kfp-cms-crumb'),el('p','Manage your website '+cfg.title.toLowerCase()+', images and publication status.'));
+  intro.firstChild.append(__kfpIcon(cfg.icon),el('span',cfg.title+' management'));
+  root.append(intro);
+  metricGrid(root,[['Total '+cfg.title,data.length,cfg.icon],['Published',data.filter(x=>x.published).length,'visibility'],['Unpublished',data.filter(x=>!x.published).length,'visibility_off']]);
+  const toolbar=el('div',null,'kfp-cms-toolbar');
+  const search=el('input');search.type='search';search.placeholder='Search '+cfg.title.toLowerCase()+'…';search.setAttribute('aria-label','Search '+cfg.title);
+  const filter=el('select');filter.setAttribute('aria-label','Publication filter');
+  for(const [value,label] of [['all','All statuses'],['published','Published'],['unpublished','Unpublished']]){const o=el('option',label);o.value=value;filter.append(o)}
+  const sort=el('select');sort.setAttribute('aria-label','Sort records');
+  for(const [value,label] of [['new','Newest first'],['old','Oldest first'],['az','Name A–Z'],['za','Name Z–A']]){const o=el('option',label);o.value=value;sort.append(o)}
+  const display=el('div',null,'kfp-view-toggle');
+  const gridBtn=__kfpAction('Grid','grid_view',()=>{mode='grid';redraw()},'is-neutral');
+  const listBtn=__kfpAction('List','view_list',()=>{mode='list';redraw()},'is-neutral');
+  display.append(gridBtn,listBtn);
+  const add=__kfpAction('Add '+cfg.singular,'add',()=>__kfpCmsEditor(cfg,null),'is-primary');
+  toolbar.append(search,filter,sort,display,add);root.append(toolbar);
+  const host=el('div',null,'kfp-cms-results');root.append(host);
+  let mode='grid';
+  function redraw(){
+    const q=search.value.trim().toLowerCase();
+    const result=data.filter(r=>{
+      const v=r.data||r;
+      return (filter.value==='all'||(filter.value==='published'===!!r.published))&&cfg.search.some(k=>__kfpFieldValue(v,k).toLowerCase().includes(q));
+    }).sort((a,b)=>{
+      const name=x=>__kfpFieldValue(x.data||x,cfg.fields[0][0]);
+      if(sort.value==='az'||sort.value==='za')return name(a).localeCompare(name(b))*(sort.value==='az'?1:-1);
+      const d=String(a.created_at||a.updated_at||'').localeCompare(String(b.created_at||b.updated_at||''));
+      return (sort.value==='new'?-1:1)*d;
+    });
+    gridBtn.setAttribute('aria-pressed',String(mode==='grid'));listBtn.setAttribute('aria-pressed',String(mode==='list'));
+    host.replaceChildren();
+    if(!result.length){const empty=el('div',null,'kfp-cms-empty');empty.append(__kfpIcon('search_off'),el('h3','No matching '+cfg.title.toLowerCase()),el('p','Try another search or publication filter.'),__kfpAction('Clear filters','restart_alt',()=>{search.value='';filter.value='all';redraw()},'is-neutral'));host.append(empty);return}
+    paginate(host,result,(place,items)=>{
+      const cards=el('div',null,'kfp-modern-cards '+(mode==='list'?'is-list':'is-grid'));place.append(cards);
+      for(const row of items){
+        const v=row.data||row,card=el('article',null,'kfp-modern-card');
+        const picture=el('div',null,'kfp-modern-media');
+        if(v.img){try{const url=new URL(v.img,location.href);if(url.protocol==='https:'||/^data:image\/jpeg;base64,/.test(v.img)){const img=el('img');img.src=url.href;img.alt=__kfpFieldValue(v,cfg.fields[0][0])+' image';img.loading='lazy';img.decoding='async';img.onerror=()=>img.replaceWith(el('span','Image unavailable','kfp-image-placeholder'));picture.append(img)}}catch{}}
+        if(!picture.childNodes.length)picture.append(__kfpIcon('image_not_supported'));
+        if(tab==='team')picture.classList.add('is-person');
+        const body=el('div',null,'kfp-modern-body');
+        const heading=el('div',null,'kfp-modern-heading');
+        heading.append(el('h3',__kfpFieldValue(v,cfg.fields[0][0])||'Untitled'),__kfpStatus(!!row.published));body.append(heading);
+        const meta=el('div',null,'kfp-modern-meta');
+        for(const [k,label] of cfg.meta){if(!v[k])continue;const item=el('p');item.append(el('strong',label+': '),el('span',String(v[k])));meta.append(item)}
+        body.append(meta);
+        if(row.updated_at||row.created_at){const date=new Date(row.updated_at||row.created_at);if(!Number.isNaN(date.getTime()))body.append(el('small','Updated '+date.toLocaleDateString(),'kfp-updated'))}
+        const actions=el('div',null,'kfp-modern-actions');
+        actions.append(__kfpAction('Edit','edit',()=>__kfpCmsEditor(cfg,row),'is-neutral'));
+        actions.append(__kfpAction('Preview','visibility',()=>contentPreview(cfg.table,v,row.published),'is-neutral'));
+        actions.append(__kfpAction('Delete','delete',async()=>{
+          if(!confirm('Permanently delete '+(__kfpFieldValue(v,cfg.fields[0][0])||'this record')+'? This cannot be undone.'))return;
+          check(await db.from(table(cfg.table)).delete().eq('id',row.id));
+          await renderView();
+        },'is-danger'));
+        body.append(actions);card.append(picture,body);cards.append(card);
+      }
+    },10);
+  }
+  search.addEventListener('input',redraw);filter.addEventListener('change',redraw);sort.addEventListener('change',redraw);redraw();
+}
+buildView=async function(root){
+  const tab=activeTab();
+  if(__kfpCmsDefinitions[tab]){root.replaceChildren();await __kfpCmsView(root,tab);return}
+  await __kfpOriginalBuildView(root);
+  if(tab==='enquiries'){
+    const report=root.querySelector('.kfp-request-table');
+    if(report)report.setAttribute('aria-label','Customer enquiries');
+  }
+};
