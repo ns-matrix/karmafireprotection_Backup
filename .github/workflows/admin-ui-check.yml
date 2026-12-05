@@ -1,0 +1,21 @@
+name: Admin UI static checks
+on:
+  pull_request:
+    paths:
+      - "admin/**"
+      - ".github/workflows/admin-ui-check.yml"
+  push:
+    paths:
+      - "admin/**"
+      - ".github/workflows/admin-ui-check.yml"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate admin JavaScript syntax
+        run: node --check admin/assets/admin.js
+      - name: Run admin static smoke tests
+        run: node --test admin/tests/ui-static.test.mjs
