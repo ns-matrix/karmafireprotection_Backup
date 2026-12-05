@@ -198,3 +198,40 @@ textarea.kfp-field{min-height:88px;resize:vertical}
  .kfp-editor-form{padding:12px}
 }
 @media(max-width:380px){#view-container .kfp-metrics{gap:8px}#view-container .kfp-modern-actions .kfp-action{font-size:12px;padding:8px}}
+
+
+/* Requests: shared data, responsive table on desktop and cards on mobile. */
+#view-container .kfp-requests-filters{background:#fff;padding:13px;border:1px solid #e2e8f0;border-radius:12px}
+#view-container .kfp-requests-filters input[type=search]{flex:1 1 250px}
+#view-container .kfp-requests-filters input[type=date]{width:auto;flex:0 1 165px}
+#view-container .kfp-enquiries-panel{background:#fff;border:1px solid #e2e8f0;border-radius:13px}
+#view-container .kfp-enquiries-panel h2{font-size:18px!important;font-weight:700}
+#view-container .kfp-enquiry-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#view-container .kfp-enquiry-actions a{display:inline-flex;align-items:center;min-height:38px;border-radius:7px;padding:8px 10px;font-weight:600;font-size:12px;text-decoration:none;background:#0f172a;color:#fff}
+#view-container .kfp-enquiry-actions a[href^="https://wa.me/"]{background:#16803c}
+#view-container .kfp-enquiry-actions a[href^="mailto:"]{background:#2563eb}
+#view-container .kfp-enquiry-status{display:grid;gap:3px}
+#view-container .kfp-enquiry-status select{min-height:38px}
+#view-container .kfp-enquiry-status small{font-size:11px;color:#64748b}
+#view-container .kfp-enquiries-desktop td small{display:block;color:#64748b;overflow-wrap:anywhere}
+#view-container .kfp-enquiries-mobile{display:none}
+#view-container .kfp-empty-copy{padding:25px 15px;text-align:center;color:#64748b}
+.kfp-enquiry-detail{border:1px solid #e2e8f0;border-radius:14px;padding:20px;width:min(95vw,560px);max-height:90dvh;overflow:auto;margin:auto;background:white;color:#0f172a}
+.kfp-enquiry-detail::backdrop{background:#0f172a80}
+.kfp-enquiry-detail h2{font-size:22px;font-weight:750;margin-bottom:15px}
+.kfp-enquiry-detail strong{display:block;margin-top:9px}
+.kfp-enquiry-detail p{overflow-wrap:anywhere}
+.kfp-enquiry-detail .kfp-action{display:inline-flex;align-items:center;gap:5px;border:1px solid #cbd5e1;border-radius:8px;padding:9px 12px}
+@media(max-width:767px){
+ #view-container .kfp-requests-filters input[type=search]{flex-basis:100%}
+ #view-container .kfp-requests-filters input[type=date],#view-container .kfp-requests-filters select{flex:1 1 120px}
+ #view-container .kfp-enquiries-desktop{display:none}
+ #view-container .kfp-enquiries-mobile{display:grid;gap:12px}
+ #view-container .kfp-enquiry-card{background:#fff;padding:14px;border:1px solid #e2e8f0;border-radius:12px;display:grid;gap:11px}
+ #view-container .kfp-enquiry-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ #view-container .kfp-enquiry-card-header strong{font-size:15px}
+ #view-container .kfp-enquiry-card-header small{color:#64748b}
+ #view-container .kfp-enquiry-contact{color:#475569;font-size:13px;overflow-wrap:anywhere}
+ #view-container .kfp-enquiry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #view-container .kfp-enquiry-actions .kfp-action,#view-container .kfp-enquiry-actions a{display:inline-flex;min-height:44px;justify-content:center;padding:9px 6px}
+}
