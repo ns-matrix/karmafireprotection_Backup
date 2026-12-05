@@ -200,3 +200,99 @@ buildView=async function(root){
     if(report)report.setAttribute('aria-label','Customer enquiries');
   }
 };
+
+
+/* Responsive requests view: desktop table and mobile cards from one enquiry dataset. */
+async function __kfpResponsiveRequests(root){
+  const [data,statuses]=await Promise.all([rows('enquiries'),requestStatuses()]);
+  data.sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+  metricGrid(root,[['Total enquiries',data.length,'inbox'],['New',data.filter(x=>String(x.status).toLowerCase()==='new').length,'schedule'],['Viewed',data.filter(x=>String(x.status).toLowerCase()==='viewed').length,'visibility'],['Closed',data.filter(x=>String(x.status).toLowerCase()==='closed').length,'task_alt']]);
+  const bar=el('div',null,'kfp-toolbar kfp-requests-filters');
+  const search=el('input');search.type='search';search.placeholder='Search by customer, email or phone';search.setAttribute('aria-label','Search enquiries');
+  const statusFilter=el('select');statusFilter.setAttribute('aria-label','Filter enquiry status');
+  for(const name of ['All statuses',...new Set([...statuses,...data.map(x=>x.status).filter(Boolean)])]){const o=el('option',name);o.value=name;statusFilter.append(o)}
+  const date=el('input');date.type='date';date.setAttribute('aria-label','Filter submitted date');date.title='Submitted date';
+  const clear=__kfpAction('Clear','filter_alt_off',()=>{search.value='';statusFilter.value='All statuses';date.value='';draw()},'is-neutral');
+  bar.append(search,statusFilter,date,clear);root.append(bar);
+  const body=panel(root,'Enquiry report');body.classList.add('kfp-enquiries-panel');
+  const host=el('div');body.append(host);
+  function showDetails(row){
+    const d=el('dialog',null,'kfp-request-dialog kfp-enquiry-detail');
+    d.append(el('h2','Enquiry details'));
+    for(const [label,value] of [['Customer',row.name],['Phone',row.phone],['Email',row.email],['Submitted',row.created_at?new Date(row.created_at).toLocaleString():'—'],['Message',row.message]]){
+      d.append(el('strong',label),el('p',String(value||'—'),'whitespace-pre-wrap break-words'));
+    }
+    const notes=field(d,'Internal notes',row.notes,'textarea');
+    const feedback=el('small','Notes save on change.');
+    let pending=Promise.resolve();
+    notes.addEventListener('change',()=>{
+      const value=notes.value;
+      pending=pending.then(async()=>{
+        feedback.textContent='Saving…';
+        try{check(await db.from(table('enquiries')).update({notes:value}).eq('id',row.id).select('id').single());row.notes=value;feedback.textContent='Saved'}
+        catch(e){feedback.textContent='Save failed: '+e.message}
+      });
+    });
+    d.append(feedback,__kfpAction('Close','close',async()=>{notes.blur();await pending;if(notes.value===String(row.notes||''))d.close()},'is-neutral'));
+    d.addEventListener('cancel',e=>{if(notes.value!==String(row.notes||'')){e.preventDefault();notes.blur()}});
+    d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
+  }
+  function actionsFor(row){
+    const box=el('div',null,'kfp-enquiry-actions');
+    box.append(__kfpAction('View','visibility',()=>showDetails(row),'is-neutral'));
+    const digits=String(row.phone||'').replace(/\D/g,'');
+    if(digits.length>=10&&digits.length<=15){
+      const phone=digits.length===10?'91'+digits:digits;
+      box.append(contactLink('Call','tel:+'+phone),contactLink('WhatsApp','https://wa.me/'+phone));
+    }
+    if(row.email&&String(row.email).includes('@'))box.append(contactLink('Email','mailto:'+encodeURIComponent(row.email).replace(/%40/g,'@')));
+    return box;
+  }
+  function statusFor(row){
+    const wrap=el('div',null,'kfp-enquiry-status');const select=el('select');select.setAttribute('aria-label','Status for '+(row.name||'enquiry'));
+    for(const name of new Set([...statuses,row.status].filter(Boolean))){const o=el('option',name);o.value=name;select.append(o)}
+    select.value=row.status;
+    const note=el('small','Auto-save enabled');
+    select.addEventListener('change',async()=>{
+      const next=select.value,previous=row.status;select.disabled=true;note.textContent='Saving…';
+      try{
+        check(await db.from(table('enquiries')).update({status:next}).eq('id',row.id).select('id').single());
+        row.status=next;note.textContent='Saved';
+        if(statusFilter.value!=='All statuses'&&statusFilter.value!==next)draw();
+      }catch(e){select.value=previous;note.textContent='Not saved: '+e.message}
+      finally{select.disabled=false}
+    });
+    wrap.append(select,note);return wrap;
+  }
+  function draw(){
+    const q=search.value.trim().toLowerCase(),day=date.value;
+    const matches=data.filter(r=>(statusFilter.value==='All statuses'||r.status===statusFilter.value)&&(!day||String(r.created_at||'').slice(0,10)===day)&&[r.name,r.email,r.phone,r.message].join(' ').toLowerCase().includes(q));
+    host.replaceChildren();
+    paginate(host,matches,(place,items,offset)=>{
+      if(!items.length){place.append(el('p','No matching enquiries.','kfp-empty-copy'));return}
+      const tableWrap=el('div',null,'kfp-table-wrap kfp-enquiries-desktop');
+      const tableEl=el('table');tableEl.setAttribute('aria-label','Customer enquiries');
+      const head=el('thead'),headRow=el('tr');
+      for(const name of ['#','Customer / contact','Submitted','Status','Actions'])headRow.append(el('th',name));
+      head.append(headRow);tableEl.append(head);
+      const tbody=el('tbody');
+      const mobile=el('div',null,'kfp-enquiries-mobile');
+      for(const [i,row] of items.entries()){
+        const name=row.name||'Unnamed customer',submitted=row.created_at?new Date(row.created_at).toLocaleString():'—';
+        const tr=el('tr'),identity=el('td');
+        identity.append(el('strong',name),el('small',row.phone||'—'),el('small',row.email||'—'));
+        tr.append(el('td',String(offset+i+1)),identity,el('td',submitted));
+        const statusCell=el('td');statusCell.append(statusFor(row));tr.append(statusCell);
+        const actionCell=el('td');actionCell.append(actionsFor(row));tr.append(actionCell);tbody.append(tr);
+        const card=el('article',null,'kfp-enquiry-card');
+        const title=el('div',null,'kfp-enquiry-card-header');
+        title.append(el('strong',name),el('small',submitted));card.append(title);
+        const info=el('div',null,'kfp-enquiry-contact');
+        info.append(el('p',row.phone||'—'),el('p',row.email||'—'));card.append(info,statusFor(row),actionsFor(row));mobile.append(card);
+      }
+      tableEl.append(tbody);tableWrap.append(tableEl);place.append(tableWrap,mobile);
+    },10);
+  }
+  search.addEventListener('input',draw);statusFilter.addEventListener('change',draw);date.addEventListener('change',draw);draw();
+}
+renderRequests=__kfpResponsiveRequests;
