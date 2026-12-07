@@ -871,7 +871,7 @@ function build(){const cards=[...root.children].filter(x=>x.tagName==='ARTICLE')
 track=document.createElement('div');track.className='karma-review-track';cards.forEach(c=>track.append(c));root.replaceChildren(track);
 const count=cards.length;const copies=Math.max(2,Math.ceil(root.clientWidth/Math.max(1,track.scrollWidth))+2);
 for(let i=1;i<copies;i++)cards.forEach(c=>{const clone=c.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.inert=true;clone.dataset.reviewClone='1';track.append(clone)});
-cycle=track.children[count].offsetLeft-track.children[0].offsetLeft;pos=0;draw()}
+cycle=track.children[count].offsetLeft-track.children[0].offsetLeft;draw()}
 function draw(){if(!track||!cycle)return;pos=((pos%cycle)+cycle)%cycle;track.style.transform='translate3d('+(-pos)+'px,0,0)'}
 new MutationObserver(build).observe(root,{childList:true});build();
 function frame(t){const dt=last?Math.min(50,t-last):0;last=t;if(!drag&&t>resume&&!reduced.matches&&!document.hidden){pos+=dt*.022;draw()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
