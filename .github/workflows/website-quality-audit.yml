@@ -24,6 +24,11 @@ jobs:
           python3 -m http.server 8001 --directory "$GITHUB_WORKSPACE" > /tmp/candidate.log 2>&1 &
           mkdir -p audit-results
           sleep 3
+      - name: Passive live HTTPS and security header evidence
+        continue-on-error: true
+        run: |
+          curl --proto '=https' --tlsv1.2 --max-time 30 -sS -D audit-results/live-headers.txt -o /dev/null https://karmafireprotection.com/
+          openssl s_client -connect karmafireprotection.com:443 -servername karmafireprotection.com -verify_hostname karmafireprotection.com -verify_return_error </dev/null > audit-results/tls.txt 2>&1
       - name: Browser and accessibility audit
         run: node audit-browser.cjs
       - name: Lighthouse baseline and candidate
