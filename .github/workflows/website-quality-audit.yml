@@ -1,0 +1,46 @@
+name: Website quality audit
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save @playwright/test @axe-core/playwright lighthouse
+      - run: npx playwright install --with-deps chromium
+      - name: Prepare baseline and candidate
+        run: |
+          git worktree add --detach /tmp/karma-baseline 6ec7c7eb96c0058e54ab555e3969820421099495
+          python3 -m http.server 8000 --directory /tmp/karma-baseline > /tmp/baseline.log 2>&1 &
+          python3 -m http.server 8001 --directory "$GITHUB_WORKSPACE" > /tmp/candidate.log 2>&1 &
+          mkdir -p audit-results
+          sleep 3
+      - name: Browser and accessibility audit
+        run: node audit-browser.cjs
+      - name: Lighthouse baseline and candidate
+        if: always()
+        run: |
+          for port in 8000 8001; do
+            for mode in mobile desktop; do
+              preset=""
+              if [ "$mode" = desktop ]; then preset="--preset=desktop"; fi
+              for run in 1 2 3; do
+                npx lighthouse "http://localhost:$port/" $preset --chrome-flags="--headless --no-sandbox" --output=json --output-path="audit-results/$port-$mode-$run.json" --quiet
+              done
+            done
+          done
+      - name: Publish evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-quality-audit
+          path: audit-results/
