@@ -4,6 +4,8 @@
 <title>Home | Karma Fire Protection LLP</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAfCAMAAACxiD++AAAAYFBMVEXdAQHsYWHgnp7rFRbdAQGkAABiAACkAwOmFRSlAADsBwc7AAB3AQD///9vAQCwUE+/ra3ep6fRj4/t0NAAAADTAQGyAwPyBAWPAADQAADRAADSAQDVAQDzAQF0AQDSAAAg61XoAAAAIHRSTlOs/fzxUBMaYuOXIw9eCLv9HH6uaADz/fr5Ey5vzgz6kKUOUIMAAAFDSURBVHjaldPZlsMgCABQGjHGLrMKEZf6/385Jk1Te9p0ZniM9wgCAfdLwLOP+4gvQEYYS9gEgmqEsJ1CYFT4oobpPG8WKREoOVAAIT8BUohKTJAwIEquIXcgJIq6lgg4Vbgfa8QWBAI5fQ6k1EhfpwvABgiB00PHE+BOGQ3jSE2KDCkbzytgXwE0RSKFo78DtlbcAIDD+QJq6qEj9obI3IAQ9jPYTdHtmH2fWN8AUu7PZ89qBoqYrbMtiAugKUMtn612ZmhBcjPgFfQV5McbdtcU3jg7NLMItJ/BUmR9pe/BuvYV8QKmHPzeVWAottMsSb9d+8C143yMS6MXECgehgZYWS9YhhVrq+wKrKSk70EuhM7MgIZvAXrYal2o5A9TAIzGlMKTlcM6vyASYqKiny6trkc1Ugnbay8hSP+Xf/Nf4AdmHkfHbO3CXAAAAABJRU5ErkJggg=="/>
 <link rel="apple-touch-icon" href="assets/logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script src="assets/tailwind.js?v=20261201-type1"></script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Jost:wght@500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
@@ -22,7 +24,7 @@
 <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl h-16 flex items-center justify-between gap-gutter-lg">
 <!-- Brand Logo -->
 <a class="flex items-center gap-gutter-sm shrink-0" href="index.html" onclick="navigateTo('home'); return false;">
-<img alt="Karma Fire Protection LLP" class="h-9 w-auto object-contain" src="assets/logo.png"/>
+<img decoding="async" alt="Karma Fire Protection LLP" class="h-9 w-auto object-contain" src="assets/logo.png"/>
 </a>
 <!-- Desktop Navigation -->
 <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-gutter-xl">
@@ -64,7 +66,7 @@
 <!-- Mobile Navigation Drawer -->
 <div class="hidden fixed inset-0 z-50 bg-dark-background text-dark-on-surface flex flex-col p-gutter-2xl overflow-y-auto" id="mobile-menu">
 <div class="flex items-center justify-between pb-gutter-lg border-b border-dark-outline-variant">
-<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+<img decoding="async" alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
 <button aria-label="Close menu" class="p-gutter-xs rounded-DEFAULT text-dark-on-surface hover:bg-dark-surface-container" onclick="toggleMobileMenu(false)" type="button">
 <span class="material-symbols-outlined">close</span>
 </button>
@@ -101,7 +103,7 @@
 <div class="page-section" id="page-home">
 <!-- Hero -->
 <section class="relative bg-dark-background text-dark-on-surface overflow-hidden">
-<img alt="Fire protection engineering and emergency readiness" class="absolute inset-0 w-full h-full object-cover opacity-35" src="assets/images/home-bg.png"/>
+<img fetchpriority="high" decoding="async" alt="Fire protection engineering and emergency readiness" class="absolute inset-0 w-full h-full object-cover opacity-35" src="assets/images/home-bg.png"/>
 <div class="absolute inset-0 bg-dark-background/80"></div>
 <div class="relative z-10 max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl py-20 lg:py-28">
 <div class="max-w-3xl flex flex-col gap-gutter-xl">
@@ -148,7 +150,7 @@
 </div>
 </div>
 <div class="lg:col-span-6">
-<img alt="Fire protection engineering equipment" class="w-full h-80 object-cover rounded-md border border-light-outline-variant shadow-sm" loading="lazy" src="assets/images/hero-2.webp"/>
+<img decoding="async" alt="Fire protection engineering equipment" class="w-full h-80 object-cover rounded-md border border-light-outline-variant shadow-sm" loading="lazy" src="assets/images/hero-2.webp"/>
 </div>
 </div>
 </section>
@@ -164,7 +166,7 @@
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl items-stretch">
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
-<img alt="Fire Hydrant System" class="w-full h-48 object-cover" loading="lazy" src="assets/images/fire-hydrant-system.png"/>
+<img decoding="async" alt="Fire Hydrant System" class="w-full h-48 object-cover" loading="lazy" src="assets/images/fire-hydrant-system.png"/>
 <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
 <div class="flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-lg text-light-on-surface">Fire Hydrant System</h3>
@@ -176,7 +178,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
-<img alt="Fire Alarm System" class="w-full h-48 object-cover" loading="lazy" src="assets/images/fire-alarm-system.png"/>
+<img decoding="async" alt="Fire Alarm System" class="w-full h-48 object-cover" loading="lazy" src="assets/images/fire-alarm-system.png"/>
 <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
 <div class="flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-lg text-light-on-surface">Fire Alarm System</h3>
@@ -188,7 +190,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
-<img alt="Fire Sprinkler System" class="w-full h-48 object-cover" loading="lazy" src="assets/images/fire-sprinkler-system.png"/>
+<img decoding="async" alt="Fire Sprinkler System" class="w-full h-48 object-cover" loading="lazy" src="assets/images/fire-sprinkler-system.png"/>
 <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
 <div class="flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-lg text-light-on-surface">Fire Sprinkler System</h3>
@@ -200,7 +202,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
-<img alt="Fire Suppression System" class="w-full h-48 object-contain bg-white" loading="lazy" src="assets/images/fire-suppression-system.png"/>
+<img decoding="async" alt="Fire Suppression System" class="w-full h-48 object-contain bg-white" loading="lazy" src="assets/images/fire-suppression-system.png"/>
 <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
 <div class="flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-lg text-light-on-surface">Fire Suppression System</h3>
@@ -212,7 +214,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
-<img alt="Installation &amp; Commissioning" class="w-full h-48 object-cover" loading="lazy" src="assets/images/installation-commissioning.png"/>
+<img decoding="async" alt="Installation &amp; Commissioning" class="w-full h-48 object-cover" loading="lazy" src="assets/images/installation-commissioning.png"/>
 <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
 <div class="flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-lg text-light-on-surface">Installation &amp; Commissioning</h3>
@@ -224,7 +226,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
-<img alt="Maintenance &amp; Inspection" class="w-full h-48 object-cover" loading="lazy" src="assets/images/maintenance-inspection.png"/>
+<img decoding="async" alt="Maintenance &amp; Inspection" class="w-full h-48 object-cover" loading="lazy" src="assets/images/maintenance-inspection.png"/>
 <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
 <div class="flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-lg text-light-on-surface">Maintenance &amp; Inspection</h3>
@@ -356,7 +358,7 @@
 <footer class="bg-dark-background text-dark-on-surface border-t border-dark-outline-variant">
 <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-2xl py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-2xl">
 <div class="flex flex-col gap-gutter-md">
-<img alt="Karma Fire Protection LLP" class="h-9 w-auto object-contain self-start" src="assets/logo.png"/>
+<img decoding="async" alt="Karma Fire Protection LLP" class="h-9 w-auto object-contain self-start" src="assets/logo.png"/>
 <p class="font-body text-body-sm text-dark-on-surface-variant">Fire hydrant, alarm, sprinkler, and suppression engineering, installation, testing, and AMC services.</p>
 </div>
 <div class="flex flex-col gap-gutter-sm">
@@ -470,7 +472,7 @@
 <header class="sticky top-0 z-40 bg-dark-background text-dark-on-surface border-b border-dark-outline-variant">
 <div class="px-gutter-lg h-14 flex items-center justify-between gap-gutter-sm">
 <a class="flex items-center shrink-0" href="index.html" onclick="navigateTo('home'); return false;">
-<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+<img decoding="async" alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
 </a>
 <div class="flex items-center gap-gutter-xs">
 <a aria-label="Call Karma Fire Protection" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface" href="tel:+919594967751">
@@ -486,7 +488,7 @@
 <!-- Mobile Navigation Drawer -->
 <div class="hidden fixed inset-0 z-50 bg-dark-background text-dark-on-surface flex flex-col p-gutter-xl overflow-y-auto" id="mobile-menu">
 <div class="flex items-center justify-between pb-gutter-md border-b border-dark-outline-variant">
-<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
+<img decoding="async" alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain" src="assets/logo.png"/>
 <button aria-label="Close menu" class="p-gutter-xs rounded-DEFAULT text-dark-on-surface hover:bg-dark-surface-container" onclick="toggleMobileMenu(false)" type="button">
 <span class="material-symbols-outlined">close</span>
 </button>
@@ -523,7 +525,7 @@
 <div class="page-section" id="page-home">
 <!-- Hero -->
 <section class="relative bg-dark-background text-dark-on-surface overflow-hidden">
-<img alt="Fire protection engineering and emergency readiness" class="absolute inset-0 w-full h-full object-cover opacity-35" src="assets/images/home-bg.png"/>
+<img fetchpriority="high" decoding="async" alt="Fire protection engineering and emergency readiness" class="absolute inset-0 w-full h-full object-cover opacity-35" src="assets/images/home-bg.png"/>
 <div class="absolute inset-0 bg-dark-background/80"></div>
 <div class="relative z-10 px-gutter-lg py-12 flex flex-col gap-gutter-lg">
 <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
@@ -566,7 +568,7 @@
 <span class="material-symbols-outlined text-label-lg">arrow_forward</span>
 </button>
 </div>
-<img alt="Fire protection engineering equipment" class="w-full h-52 object-cover rounded-md border border-light-outline-variant shadow-sm" loading="lazy" src="assets/images/hero-2.webp"/>
+<img decoding="async" alt="Fire protection engineering equipment" class="w-full h-52 object-cover rounded-md border border-light-outline-variant shadow-sm" loading="lazy" src="assets/images/hero-2.webp"/>
 </section>
 <!-- Complete Fire Protection Services (6 Cards) -->
 <section class="py-10 px-gutter-lg bg-light-surface flex flex-col gap-gutter-lg">
@@ -577,7 +579,7 @@
 </div>
 <div class="flex flex-col gap-gutter-md">
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
-<img alt="Fire Hydrant System" class="w-full h-40 object-cover" loading="lazy" src="assets/images/fire-hydrant-system.png"/>
+<img decoding="async" alt="Fire Hydrant System" class="w-full h-40 object-cover" loading="lazy" src="assets/images/fire-hydrant-system.png"/>
 <div class="p-gutter-lg flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-md text-light-on-surface">Fire Hydrant System</h3>
 <p class="font-body text-body-sm text-light-on-surface-variant">Hydrant network planning, piping, landing valves, hose reels, pump room integration, and pressure testing.</p>
@@ -587,7 +589,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
-<img alt="Fire Alarm System" class="w-full h-40 object-cover" loading="lazy" src="assets/images/fire-alarm-system.png"/>
+<img decoding="async" alt="Fire Alarm System" class="w-full h-40 object-cover" loading="lazy" src="assets/images/fire-alarm-system.png"/>
 <div class="p-gutter-lg flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-md text-light-on-surface">Fire Alarm System</h3>
 <p class="font-body text-body-sm text-light-on-surface-variant">Addressable detection panels, smoke and heat detectors, manual call points, and notification loops.</p>
@@ -597,7 +599,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
-<img alt="Fire Sprinkler System" class="w-full h-40 object-cover" loading="lazy" src="assets/images/fire-sprinkler-system.png"/>
+<img decoding="async" alt="Fire Sprinkler System" class="w-full h-40 object-cover" loading="lazy" src="assets/images/fire-sprinkler-system.png"/>
 <div class="p-gutter-lg flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-md text-light-on-surface">Fire Sprinkler System</h3>
 <p class="font-body text-body-sm text-light-on-surface-variant">Automatic sprinkler piping networks, control valve assemblies, water supply connections, and zone testing.</p>
@@ -607,7 +609,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
-<img alt="Fire Suppression System" class="w-full h-40 object-contain bg-white" loading="lazy" src="assets/images/fire-suppression-system.png"/>
+<img decoding="async" alt="Fire Suppression System" class="w-full h-40 object-contain bg-white" loading="lazy" src="assets/images/fire-suppression-system.png"/>
 <div class="p-gutter-lg flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-md text-light-on-surface">Fire Suppression System</h3>
 <p class="font-body text-body-sm text-light-on-surface-variant">Specialized suppression planning, cylinder manifold installation, panel integration, and commissioning.</p>
@@ -617,7 +619,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
-<img alt="Installation &amp; Commissioning" class="w-full h-40 object-cover" loading="lazy" src="assets/images/installation-commissioning.png"/>
+<img decoding="async" alt="Installation &amp; Commissioning" class="w-full h-40 object-cover" loading="lazy" src="assets/images/installation-commissioning.png"/>
 <div class="p-gutter-lg flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-md text-light-on-surface">Installation &amp; Commissioning</h3>
 <p class="font-body text-body-sm text-light-on-surface-variant">End-to-end site execution, hydro-testing, functional verification, and structured system handover.</p>
@@ -627,7 +629,7 @@
 </div>
 </article>
 <article class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant overflow-hidden shadow-sm flex flex-col">
-<img alt="Maintenance &amp; Inspection" class="w-full h-40 object-cover" loading="lazy" src="assets/images/maintenance-inspection.png"/>
+<img decoding="async" alt="Maintenance &amp; Inspection" class="w-full h-40 object-cover" loading="lazy" src="assets/images/maintenance-inspection.png"/>
 <div class="p-gutter-lg flex flex-col gap-gutter-sm">
 <h3 class="font-title text-title-md text-light-on-surface">Maintenance &amp; Inspection</h3>
 <p class="font-body text-body-sm text-light-on-surface-variant">Periodic preventive maintenance, AMC visits, pressure &amp; alarm testing, and corrective repairs.</p>
@@ -758,7 +760,7 @@
 <footer class="bg-dark-background text-dark-on-surface border-t border-dark-outline-variant">
 <div class="px-gutter-lg py-10 flex flex-col gap-gutter-xl">
 <div class="flex flex-col gap-gutter-sm">
-<img alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain self-start" src="assets/logo.png"/>
+<img decoding="async" alt="Karma Fire Protection LLP" class="h-8 w-auto object-contain self-start" src="assets/logo.png"/>
 <p class="font-body text-body-sm text-dark-on-surface-variant">Fire hydrant, alarm, sprinkler, and suppression engineering, installation, testing, and AMC services.</p>
 </div>
 <div class="grid grid-cols-2 gap-gutter-lg">
