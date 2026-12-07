@@ -1,0 +1,27 @@
+name: Google Sheets Review Backup
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 19 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: review-backup
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      SHEETS_CLIENT_ID: ${{ secrets.SHEETS_CLIENT_ID }}
+      SHEETS_CLIENT_SECRET: ${{ secrets.SHEETS_CLIENT_SECRET }}
+      SHEETS_REFRESH_TOKEN: ${{ secrets.SHEETS_REFRESH_TOKEN }}
+      GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Python syntax
+        run: python3 -m py_compile scripts/review_automation.py
+      - name: Run automation
+        run: python3 scripts/review_automation.py backup
