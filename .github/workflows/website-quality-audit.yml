@@ -47,9 +47,9 @@ jobs:
               done
             done
           done
-      - name: Install report image dependency
+      - name: Install PDF report dependencies
         if: always()
-        run: python3 -m pip install Pillow==12.1.1
+        run: python3 -m pip install Pillow==12.1.1 reportlab==4.4.10
       - name: Generate visual report
         if: always()
         env:
