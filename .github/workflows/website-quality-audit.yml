@@ -2,12 +2,16 @@ name: Website quality audit
 on:
   pull_request:
   workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 19 * * *'
 permissions:
   contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,9 +47,23 @@ jobs:
               done
             done
           done
+      - name: Generate visual report
+        if: always()
+        env:
+          AUDIT_STATUS: ${{ job.status }}
+        run: python3 scripts/audit_report.py
       - name: Publish evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: website-quality-audit
           path: audit-results/
+      - name: Email authorized recipients
+        if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          AUDIT_STATUS: ${{ job.status }}
+          SEND_AUDIT_EMAIL: 'true'
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          AUDIT_EMAIL_FROM: ${{ secrets.AUDIT_EMAIL_FROM }}
+          AUDIT_EMAIL_RECIPIENTS: ${{ secrets.AUDIT_EMAIL_RECIPIENTS }}
+        run: python3 scripts/audit_report.py
