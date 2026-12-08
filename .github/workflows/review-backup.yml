@@ -20,10 +20,29 @@ jobs:
       SHEETS_REFRESH_TOKEN: ${{ secrets.SHEETS_REFRESH_TOKEN }}
       GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
     steps:
+      - name: Check required integration credentials
+        id: configuration
+        env:
+          EXPECTED: 'SUPABASE_URL SUPABASE_SERVICE_KEY SHEETS_CLIENT_ID SHEETS_CLIENT_SECRET SHEETS_REFRESH_TOKEN GOOGLE_SHEET_ID'
+        run: |
+          missing=()
+          for key in $EXPECTED; do
+            if [ -z "${!key}" ]; then missing+=("$key"); fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::warning::Review integration is not configured: ${missing[*]}"
+            echo "## Configuration required" >> "$GITHUB_STEP_SUMMARY"
+            echo "Missing GitHub Actions secrets: ${missing[*]}" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add them at Settings > Secrets and variables > Actions before running the integration." >> "$GITHUB_STEP_SUMMARY"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
       - name: Validate Python syntax
         run: python3 -m py_compile scripts/review_automation.py
       - name: Run automation
+        if: steps.configuration.outputs.ready == 'true'
         run: |
           set -o pipefail
           python3 scripts/review_automation.py backup | tee review-result.txt
@@ -34,8 +53,9 @@ jobs:
         run: |
           echo "## Review automation — $RESULT" >> "$GITHUB_STEP_SUMMARY"
           if [ -f review-result.txt ]; then cat review-result.txt >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "${{ steps.configuration.outputs.ready }}" != "true" ]; then echo "Integration was not executed because required credentials are missing." >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Notify authorized recipients
-        if: always()
+        if: always() && steps.configuration.outputs.ready == 'true'
         env:
           RESULT: ${{ job.status }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
