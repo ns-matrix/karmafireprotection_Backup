@@ -61,4 +61,9 @@ def backup():
     print("First-party reviews backed up:",len(rows))
 if __name__=="__main__":
     import sys
-    {"sync":sync,"backup":backup}[sys.argv[1]]()
+    mode=sys.argv[1]
+    required=["SUPABASE_URL","SUPABASE_SERVICE_KEY"] + (["GBP_LOCATION","GBP_CLIENT_ID","GBP_CLIENT_SECRET","GBP_REFRESH_TOKEN"] if mode=="sync" else ["GOOGLE_SHEET_ID","SHEETS_CLIENT_ID","SHEETS_CLIENT_SECRET","SHEETS_REFRESH_TOKEN"])
+    missing=[k for k in required if not os.environ.get(k)]
+    if missing:
+        sys.exit("Configuration required: "+", ".join(missing)+". Set repository Actions secrets before retrying.")
+    {"sync":sync,"backup":backup}[mode]()
