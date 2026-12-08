@@ -62,6 +62,7 @@ def backup():
 if __name__=="__main__":
     import sys
     mode=sys.argv[1]
+    if mode not in ("sync","backup"): sys.exit("Usage: review_automation.py sync|backup")
     required=["SUPABASE_URL","SUPABASE_SERVICE_KEY"] + (["GBP_LOCATION","GBP_CLIENT_ID","GBP_CLIENT_SECRET","GBP_REFRESH_TOKEN"] if mode=="sync" else ["GOOGLE_SHEET_ID","SHEETS_CLIENT_ID","SHEETS_CLIENT_SECRET","SHEETS_REFRESH_TOKEN"])
     missing=[k for k in required if not os.environ.get(k)]
     if missing:
