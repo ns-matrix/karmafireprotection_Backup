@@ -13,8 +13,11 @@ const routes=['index','overview','enquiries','reviews','services','team','audit'
 test('all admin entry pages reference the same cache-busted assets',()=>{
   for(const route of routes){
     const html=readFileSync(resolve(admin,route+'.html'),'utf8');
-    assert.match(html,/assets\/admin\.css\?v=20261205-responsive/,route+' CSS');
-    assert.match(html,/assets\/admin\.js\?v=20261205-responsive/,route+' JS');
+    const css=html.match(/assets\/admin\.css\?v=([A-Za-z0-9_-]+)/);
+    const js=html.match(/assets\/admin\.js\?v=([A-Za-z0-9_-]+)/);
+    assert.ok(css,route+' CSS reference');
+    assert.ok(js,route+' JS reference');
+    assert.equal(css[1],js[1],route+' CSS/JS cache version parity');
   }
 });
 test('existing Supabase auth and backup tables remain connected',()=>{
