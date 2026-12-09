@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
 <link href="assets/styles.css?v=20261206-consent4" rel="stylesheet"/>
 <style>
-#home-reviews-grid{display:block;overflow:hidden;min-width:0;max-width:100%;touch-action:pan-y;cursor:grab;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}
+#home-reviews-grid{display:block;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0;max-width:100%;touch-action:pan-x pan-y;cursor:grab;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}
 #home-reviews-grid .karma-review-track{display:flex;align-items:stretch;gap:20px;width:max-content;will-change:transform;transition:none!important;transform:translate3d(0,0,0)}
 #home-reviews-grid .karma-review-track>article{flex:0 0 clamp(260px,34vw,380px);width:clamp(260px,34vw,380px);min-width:0;max-width:none;user-select:none}
 @media(max-width:767px){#home-reviews-grid .karma-review-track>article{flex-basis:min(78vw,340px);width:min(78vw,340px)}}
@@ -882,26 +882,28 @@ let moved=false;let track=null,cycle=0,pos=0,last=0,drag=null,velocity=.065;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function build(){const cards=[...root.children].filter(x=>x.tagName==='ARTICLE');if(!cards.length){if(!root.contains(track)){track=null;cycle=0}return}
 track=document.createElement('div');track.className='karma-review-track';cards.forEach(c=>{const p=c.querySelector('div:first-child > p');if(p&&!c.querySelector('.karma-review-more')){const b=document.createElement('button');b.type='button';b.className='karma-review-more';b.textContent='Read more';p.after(b)}track.append(c)});root.replaceChildren(track);
-const count=cards.length;const copies=Math.max(3,Math.ceil(root.clientWidth/Math.max(1,track.scrollWidth))+3);
+const count=cards.length;const copies=Math.max(9,Math.ceil(root.clientWidth/Math.max(1,track.scrollWidth))+8);
 for(let i=1;i<copies;i++)cards.forEach(c=>{const clone=c.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('button').forEach(b=>b.tabIndex=-1);clone.dataset.reviewClone='1';track.append(clone)});
 track.querySelectorAll('article').forEach(c=>{const p=c.querySelector('div:first-child > p'),b=c.querySelector('.karma-review-more');if(p&&b){b.style.visibility=p.scrollHeight>p.clientHeight+1?'visible':'hidden';if(b.style.visibility==='hidden'&&!c.dataset.reviewClone){c.tabIndex=0;c.setAttribute('aria-label','View full customer review')}}});cycle=track.children[count].getBoundingClientRect().left-track.children[0].getBoundingClientRect().left;draw()}
-function draw(){if(!track||!cycle)return;const offset=((pos%cycle)+cycle)%cycle;track.style.transform='translate3d('+(-offset)+'px,0,0)'}
+function draw(){if(!track||!cycle)return;track.style.transform='none';root.scrollLeft=cycle*3}
 const detail=document.createElement('dialog');detail.id='karma-review-detail';detail.setAttribute('aria-labelledby','karma-review-detail-title');detail.innerHTML='<button type="button" aria-label="Close review" style="float:right;font-size:24px">×</button><h2 id="karma-review-detail-title" style="font-size:22px;font-weight:700">Customer review</h2><div data-stars style="color:#a52b20"></div><p data-review></p><strong data-name></strong><p data-company></p>';document.body.append(detail);detail.querySelector('button').onclick=()=>detail.close();detail.addEventListener('click',e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}});
 root.addEventListener('keydown',e=>{if(e.target.tagName==='ARTICLE'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();moved=false;e.target.click()}});root.addEventListener('click',e=>{if(moved&&e.detail!==0){moved=false;return}const c=e.target.closest('article');if(!c)return;const p=c.querySelector('div:first-child > p');if(!p)return;const footer=c.lastElementChild;detail.querySelector('[data-review]').textContent=p.textContent;detail.querySelector('[data-name]').textContent=footer.children[0]?.textContent||'';detail.querySelector('[data-company]').textContent=footer.children[1]?.textContent||'';detail.querySelector('[data-stars]').textContent='★'.repeat(Math.min(5,c.querySelectorAll('.material-symbols-outlined').length));detail.showModal()});
 new MutationObserver(build).observe(root,{childList:true});build();
-const AUTO=.065, FRICTION=620, MAX=4.5;
-let suppressClickUntil=0;
-function frame(t){const dt=last?Math.min(64,t-last):0;last=t;if(!detail.open&&!document.hidden){if(!drag||!drag.active){const target=reduced.matches?0:AUTO;const decay=Math.exp(-dt/FRICTION);pos+=target*dt+(velocity-target)*FRICTION*(1-decay);velocity=target+(velocity-target)*decay;}draw()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-root.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;moved=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,active:false,samples:[{x:e.clientX,t:performance.now()}]};});
-window.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.active){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)*1.3){drag=null;return}if(Math.abs(dx)<3)return;drag.active=true;moved=true;root.setPointerCapture(e.pointerId);root.style.cursor='grabbing'}pos+=(drag.lastX-e.clientX)*1.25;drag.lastX=e.clientX;const now=performance.now();drag.samples.push({x:e.clientX,t:now});drag.samples=drag.samples.filter(q=>now-q.t<=140);},{passive:true});
-function end(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;root.style.cursor='grab';if(d.active){suppressClickUntil=performance.now()+350;const now=performance.now(),first=d.samples[0],lastSample=d.samples[d.samples.length-1];const v=(first.x-lastSample.x)/Math.max(12,lastSample.t-first.t);velocity=e.type==='pointerup'&&now-lastSample.t<180&&!reduced.matches?Math.max(-MAX,Math.min(MAX,v*2.2)):AUTO;}else velocity=reduced.matches?0:AUTO;}
-root.addEventListener('click',e=>{if(performance.now()<suppressClickUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();moved=false}},true);
-root.addEventListener('wheel',e=>{if(!cycle||(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)))return;e.preventDefault();const delta=(e.deltaX||e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?root.clientWidth:1);pos+=delta*1.2;velocity=Math.max(-MAX,Math.min(MAX,delta/40));},{passive:false});
-window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);root.addEventListener('lostpointercapture',end);
+const AUTO=.065;
+let activeUntil=0,previous=0,fraction=0;
+root.style.overflowX='auto';root.style.scrollbarWidth='none';root.style.touchAction='pan-x pan-y';root.style.scrollSnapType='none';root.style.scrollBehavior='auto';
+function wrap(){if(!cycle)return;const x=root.scrollLeft;if(x<cycle*1.5||x>cycle*5.5){root.scrollLeft=cycle*3+((x%cycle)+cycle)%cycle;previous=root.scrollLeft}}
+function frame(t){const dt=last?Math.min(40,t-last):0;last=t;if(cycle&&!detail.open&&!document.hidden&&!reduced.matches&&!drag&&t>activeUntil){fraction+=AUTO*dt;if(fraction>=1){root.scrollLeft+=Math.floor(fraction);fraction%=1;previous=root.scrollLeft;wrap()}}requestAnimationFrame(frame)}
+root.addEventListener('scroll',()=>{const x=root.scrollLeft;if(Math.abs(x-previous)>1){activeUntil=performance.now()+220;previous=x}if(!drag&&performance.now()>activeUntil)wrap()},{passive:true});
+root.addEventListener('touchstart',()=>{drag={touch:true};moved=false},{passive:true});
+root.addEventListener('touchmove',()=>{moved=true;activeUntil=performance.now()+250},{passive:true});
+function touchEnd(){if(drag?.touch){drag=null;activeUntil=performance.now()+250}}root.addEventListener('touchend',touchEnd,{passive:true});root.addEventListener('touchcancel',touchEnd,{passive:true});
+root.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;moved=false;drag={id:e.pointerId,x:e.clientX,last:e.clientX};});
+window.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(!moved&&Math.abs(e.clientX-drag.x)<3)return;if(!moved){moved=true;root.setPointerCapture(e.pointerId)}root.scrollLeft+=drag.last-e.clientX;drag.last=e.clientX;previous=root.scrollLeft;wrap()});
+function end(e){if(!drag||drag.id!==e.pointerId)return;drag=null;activeUntil=performance.now()+200;wrap()}window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);root.addEventListener('lostpointercapture',end);
+root.addEventListener('wheel',e=>{if(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();root.scrollLeft+=(e.deltaX||e.deltaY)*(e.deltaMode===1?16:1);activeUntil=performance.now()+220;wrap()},{passive:false});
 root.addEventListener('dragstart',e=>e.preventDefault());
-let measuredWidth=root.clientWidth;
-function rebuild(){if(drag||!track||!root.contains(track))return;const width=root.clientWidth;if(Math.abs(width-measuredWidth)<2)return;measuredWidth=width;const originals=[...track.children].filter(c=>!c.dataset.reviewClone);root.replaceChildren(...originals);build()}
-if(window.ResizeObserver)new ResizeObserver(rebuild).observe(root);else window.addEventListener('resize',rebuild);
+requestAnimationFrame(()=>{if(cycle){root.scrollLeft=cycle*3;previous=root.scrollLeft}requestAnimationFrame(frame)});
 
 })();
 </script></body></html>
