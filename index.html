@@ -16,6 +16,15 @@
 #home-reviews-grid .karma-review-track{display:flex;align-items:stretch;gap:20px;width:max-content;will-change:transform}
 #home-reviews-grid .karma-review-track>article{flex:0 0 clamp(260px,34vw,380px);width:clamp(260px,34vw,380px);min-width:0;max-width:none;user-select:none}
 @media(max-width:767px){#home-reviews-grid .karma-review-track>article{flex-basis:min(78vw,340px);width:min(78vw,340px)}}
+</style><style>
+#home-reviews-grid .karma-review-track>article{box-sizing:border-box;height:280px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden}
+#home-reviews-grid article>div:first-child>p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}
+#home-reviews-grid article>div:last-child{margin-top:auto;min-width:0}
+#home-reviews-grid article>div:last-child>p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.karma-review-more{display:block;color:#a52b20;font-weight:600;text-decoration:underline;margin-top:8px;text-align:left}
+#karma-review-detail{position:fixed;inset:0;margin:auto;width:min(640px,calc(100% - 32px));max-height:85dvh;overflow:auto;padding:24px;border:1px solid #ddd;border-radius:12px;background:#fff;color:#222;box-shadow:0 20px 60px #0004;z-index:100}
+#karma-review-detail::backdrop{background:#0009}
+#karma-review-detail p{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}
 </style></head><body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased selection:bg-light-error-container selection:text-light-on-error-container"><template id="layout-0">
 <!-- ===================================================================== -->
 <!-- STICKY PUBLIC HEADER                                                  -->
@@ -867,18 +876,20 @@
 
 </template><script>const CURRENT="home", ROUTES={"home": "index.html", "about": "about.html", "services": "services.html", "projects": "projects.html", "contact": "contact.html", "privacy-policy": "privacy.html"}; const mq=matchMedia("(max-width: 767px)"); document.body.append(document.getElementById("layout-"+(mq.matches?1:0)).content.cloneNode(true)); document.querySelectorAll("template").forEach(t=>t.remove()); const script=document.createElement("script");script.src=mq.matches?"assets/mobile.js?v=20261206-consent4":"assets/desktop.js?v=20261206-consent4";document.body.append(script);mq.addEventListener("change",()=>location.reload());</script><script>
 (()=>{const root=document.getElementById('home-reviews-grid');if(!root)return;
-let track=null,cycle=0,pos=0,last=0,drag=null,resume=0;
+let moved=false;let track=null,cycle=0,pos=0,last=0,drag=null,resume=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function build(){const cards=[...root.children].filter(x=>x.tagName==='ARTICLE');if(!cards.length){if(!root.contains(track)){track=null;cycle=0}return}
-track=document.createElement('div');track.className='karma-review-track';cards.forEach(c=>track.append(c));root.replaceChildren(track);
+track=document.createElement('div');track.className='karma-review-track';cards.forEach(c=>{const p=c.querySelector('div:first-child > p');if(p&&!c.querySelector('.karma-review-more')){const b=document.createElement('button');b.type='button';b.className='karma-review-more';b.textContent='Read more';p.after(b)}track.append(c)});root.replaceChildren(track);
 const count=cards.length;const copies=Math.max(2,Math.ceil(root.clientWidth/Math.max(1,track.scrollWidth))+2);
-for(let i=1;i<copies;i++)cards.forEach(c=>{const clone=c.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.inert=true;clone.dataset.reviewClone='1';track.append(clone)});
+for(let i=1;i<copies;i++)cards.forEach(c=>{const clone=c.cloneNode(true);clone.setAttribute('aria-hidden','true');clone.querySelectorAll('button').forEach(b=>b.tabIndex=-1);clone.dataset.reviewClone='1';track.append(clone)});
 cycle=track.children[count].offsetLeft-track.children[0].offsetLeft;draw()}
 function draw(){if(!track||!cycle)return;pos=((pos%cycle)+cycle)%cycle;track.style.transform='translate3d('+(-pos)+'px,0,0)'}
+const detail=document.createElement('dialog');detail.id='karma-review-detail';detail.setAttribute('aria-labelledby','karma-review-detail-title');detail.innerHTML='<button type="button" aria-label="Close review" style="float:right;font-size:24px">×</button><h2 id="karma-review-detail-title" style="font-size:22px;font-weight:700">Customer review</h2><div data-stars style="color:#a52b20"></div><p data-review></p><strong data-name></strong><p data-company></p>';document.body.append(detail);detail.querySelector('button').onclick=()=>detail.close();detail.addEventListener('click',e=>{if(e.target===detail){const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}});
+root.addEventListener('click',e=>{if(moved){moved=false;return}const c=e.target.closest('article');if(!c)return;const p=c.querySelector('div:first-child > p');if(!p)return;const footer=c.lastElementChild;detail.querySelector('[data-review]').textContent=p.textContent;detail.querySelector('[data-name]').textContent=footer.children[0]?.textContent||'';detail.querySelector('[data-company]').textContent=footer.children[1]?.textContent||'';detail.querySelector('[data-stars]').textContent='★'.repeat(Math.min(5,c.querySelectorAll('.material-symbols-outlined').length));detail.showModal()});
 new MutationObserver(build).observe(root,{childList:true});build();
-function frame(t){const dt=last?Math.min(50,t-last):0;last=t;if(!drag&&t>resume&&!reduced.matches&&!document.hidden){pos+=dt*.022;draw()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-root.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,p:pos};root.setPointerCapture(e.pointerId)});
-root.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){pos=drag.p+drag.x-e.clientX;draw()}});
+function frame(t){const dt=last?Math.min(50,t-last):0;last=t;if(!drag&&!root.matches(':hover,:focus-within')&&!detail.open&&t>resume&&!reduced.matches&&!document.hidden){pos+=dt*.022;draw()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+root.addEventListener('pointerdown',e=>{if(e.button!==0)return;moved=false;drag={id:e.pointerId,x:e.clientX,p:pos};});
+root.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId){if(Math.abs(drag.x-e.clientX)>8){moved=true;root.setPointerCapture(e.pointerId);pos=drag.p+drag.x-e.clientX;draw()}}});
 function end(){drag=null;resume=performance.now()+1200}root.addEventListener('pointerup',end);root.addEventListener('pointercancel',end);root.addEventListener('lostpointercapture',end);
 window.addEventListener('resize',()=>{if(track){const originals=[...track.children].filter(c=>!c.dataset.reviewClone);root.replaceChildren(...originals);build()}});
 })();
