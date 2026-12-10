@@ -62,3 +62,10 @@ header.sticky>div:first-child{min-height:70px;height:auto;padding-block:8px}
 
 /* Increase social icon and floating button dimensions by five percent. */
 .kfp-inline-social-button img,.kfp-inline-social-button svg,.kfp-social-symbol{width:23.1px;height:23.1px}.kfp-social-symbol{flex-basis:23.1px}.kfp-social-symbol svg{width:100%;height:100%}.kfp-dynamic-social-button{width:48.3px;height:48.3px}.kfp-dynamic-social-button img,.kfp-custom-social-icon{width:25.2px!important;height:25.2px!important}.kfp-custom-social-icon{flex-basis:25.2px}aside[aria-label="Social Media Shortcuts"]>a{width:46.2px!important;height:46.2px!important}aside[aria-label="Social Media Shortcuts"]>a>svg,aside[aria-label="Social Media Shortcuts"]>a>img{scale:1.05}@media(max-width:767px){aside[aria-label="Social Media Shortcuts"]>a{width:42px!important;height:42px!important}}
+
+/* Viewport anchored social shortcuts */
+body > .kfp-dynamic-social-dock{position:fixed!important;inset:auto max(16px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) auto!important;transform:none!important;z-index:40;max-height:calc(100dvh - 100px);padding:6px;overscroll-behavior:contain;scrollbar-width:none}
+.kfp-dynamic-social-dock .kfp-dynamic-social-button{width:49.266px;height:49.266px;box-sizing:border-box}
+.kfp-dynamic-social-dock .kfp-dynamic-social-button img{width:25.704px!important;height:25.704px!important;flex-basis:25.704px}
+.kfp-dynamic-social-dock .kfp-social-symbol{width:23.562px;height:23.562px;flex-basis:23.562px}
+@media(max-width:767px){body > .kfp-dynamic-social-dock{right:max(8px,env(safe-area-inset-right,0px))!important;bottom:calc(72px + env(safe-area-inset-bottom,0px))!important;max-height:45dvh;gap:8px;padding:5px}}
